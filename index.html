@@ -217,6 +217,7 @@ h1,h2,h3{font-family:var(--f-hand);font-weight:400;margin:0;text-wrap:balance;le
 .meadow.do .front{top:96px;height:auto}
 /* text that sits on the front grass: --sage-ink is white on light-mode grass and deep green on dark-mode grass */
 .skymsg{text-align:center;font-weight:600;color:var(--muted);margin:0}
+.skymsg.ongrass{color:var(--sage-ink)}
 .skymsg.fadein{animation:skyfade 2.6s .4s ease-in-out both}
 @keyframes skyfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.skymsg.fadein{animation:none}}
@@ -307,6 +308,29 @@ h1,h2,h3{font-family:var(--f-hand);font-weight:400;margin:0;text-wrap:balance;le
 .guide p{margin:0;font-size:17px;color:var(--muted);max-width:34ch}
 .guide .spacer{flex:1}
 .three{display:grid;gap:10px}
+.tutcta{display:flex;align-items:center;gap:12px;text-align:left;background:var(--sage-soft);color:var(--ink);border-radius:20px;padding:14px 16px;box-shadow:var(--shadow)}
+.tutcta b{display:block;font-size:16px}.tutcta small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;line-height:1.3}
+.tutcta>span:nth-child(2){flex:1;min-width:0}.tutcta svg{width:20px;height:20px;flex:none}
+.tutic{width:38px;height:38px;border-radius:50%;background:var(--surface);display:grid;place-items:center;flex:none}
+.tourcard{position:fixed;left:12px;right:12px;margin:0 auto;max-width:440px;top:30%;z-index:86;background:var(--surface);color:var(--ink);border:2px solid var(--sage);border-radius:22px;padding:12px 16px 14px;box-shadow:0 10px 34px rgb(0 0 0/.22);display:grid;gap:8px;max-height:calc(100dvh - 24px);overflow:auto;animation:up .25s ease-out}
+.tourcard[hidden]{display:none}
+.tourcard.intidy{z-index:86;box-shadow:0 -4px 30px rgb(0 0 0/.2)}.tourcard.intidy>p{color:var(--ink)}
+.tourresume{position:fixed;z-index:96;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:6px;background:var(--sage);color:var(--sage-ink);border-radius:999px;padding:10px 18px 10px 12px;font-weight:700;font-size:15px;box-shadow:0 6px 20px rgb(0 0 0/.25);animation:up .25s ease-out}
+.tourresume[hidden]{display:none}.tourresume svg{width:18px;height:18px}
+.tourcard.compact{gap:6px;padding:10px 14px 12px}.tourcard.compact h3{font-size:19px}.tourcard.compact>p{font-size:14px;line-height:1.35}.tourcard.compact .tfoot .btn{padding:8px 18px}
+.tourcard h3{font-family:var(--f-hand);font-weight:400;font-size:22px;line-height:1.15;margin:0}
+.tourcard>p{margin:0;font-size:15px;line-height:1.4;color:var(--muted)}
+.ttop{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tbar{flex:1;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.tbar i{display:block;height:100%;background:var(--sage);border-radius:3px;transition:width .3s}
+.ttop .mini-link{text-transform:none;letter-spacing:0;font-size:14px}
+.tform{display:grid;gap:8px}.tform .task{margin:4px 0 0;font-size:15px;font-weight:600;line-height:1.35}
+.tchips{display:flex;flex-wrap:wrap;gap:6px}.tchips .chip{padding:7px 12px;font-size:14px}
+.tok{margin:0;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:600;color:var(--sage)}.tok svg{width:18px;height:18px}
+.tfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:2px}
+.tdim i{position:fixed;z-index:83;background:rgb(20 26 24/.45)}
+.tourrings i{position:fixed;z-index:84;pointer-events:none;border-radius:20px;box-shadow:0 0 0 3px var(--sage),0 0 0 9px color-mix(in srgb,var(--sage) 30%,transparent);animation:tring 1.6s ease-in-out infinite}
+@keyframes tring{50%{box-shadow:0 0 0 3px var(--sage),0 0 0 14px color-mix(in srgb,var(--sage) 12%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tourrings i{animation:none}}
 .three div{display:flex;gap:12px;align-items:center;background:var(--surface);border-radius:16px;padding:12px 14px}
 .three b{font-family:var(--f-hand);font-weight:400;font-size:18px;min-width:60px}
 .three span{font-size:14px;color:var(--muted)}
@@ -331,6 +355,26 @@ h1,h2,h3{font-family:var(--f-hand);font-weight:400;margin:0;text-wrap:balance;le
 .field input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);padding:8px 0}
 .field .btn{padding:8px 14px;box-shadow:none}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.ibtns{display:flex;gap:10px;align-items:center}
+.sheet-bg.still,.sheet-bg.still .sheet{animation:none!important}
+.clrwrap{position:relative;display:block}.clrwrap .txtin{padding-right:46px}
+.clrwrap>input{width:100%}.clrwrap input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}
+.dumpbox .clrwrap,.field .clrwrap{flex:1;min-width:0;display:flex;align-items:center}.dumpbox .clrwrap input,.field .clrwrap input{padding-right:38px}
+.dumpbox .clr,.field .clr{right:0;width:28px;height:28px}
+.clr{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--muted)}
+.clr svg{width:15px;height:15px}.clrwrap input:placeholder-shown+.clr{display:none}
+.shead{display:flex;align-items:center;justify-content:space-between;gap:12px}.shead h2{margin:0;min-width:0}
+.shead .ibtn{width:46px;height:46px}.shead .ibtn svg{width:22px;height:22px}
+.wt{display:grid;gap:10px}.wtrow{display:flex;gap:8px;flex-wrap:wrap}
+.wtbtn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px 8px 11px;background:var(--surface2);color:var(--ink);font-size:14px;font-weight:600}
+.wtbtn svg{width:19px;height:19px;flex:none;color:var(--muted)}
+.wtbtn.on{background:var(--sage-soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--sage)}.wtbtn.on svg{color:var(--ink)}
+.sadded{margin:-6px 0 0;display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--muted)}.sadded svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--sage)}
+.ibtn{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);color:var(--ink);box-shadow:var(--shadow);flex:none}
+.ibtn.primary{background:var(--sage);color:var(--sage-ink)}
+.ibtn svg{width:26px;height:26px}
+.pedit .ibtn{width:46px;height:46px}.pedit .ibtn svg{width:22px;height:22px}
+.field .btn svg{width:20px;height:20px;display:block}
 
 .sheet-bg{position:fixed;inset:0;z-index:50;background:rgb(20 26 24/.35);display:flex;align-items:flex-end;justify-content:center}
 /* pop-up boxes sit in the middle of the screen as rounded cards */
@@ -345,7 +389,7 @@ h1,h2,h3{font-family:var(--f-hand);font-weight:400;margin:0;text-wrap:balance;le
 .seg button{border-radius:10px;padding:9px 4px;font-weight:600;font-size:14px;color:var(--muted)}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
 .sheet label{font-size:13px;color:var(--muted);font-weight:600;display:block;margin-bottom:6px}
-.sheet select,.sheet .txtin,.pedit select,.pedit .txtin{width:100%;font:inherit;color:var(--ink);background:var(--surface2);border:0;border-radius:14px;padding:12px 14px}
+.sheet select,.sheet .txtin,.pedit select,.pedit .txtin,.tourcard .txtin{width:100%;font:inherit;color:var(--ink);background:var(--surface2);border:0;border-radius:14px;padding:12px 14px}
 .sheet .chip{box-shadow:none;background:var(--surface2)}
 .sheet .chip.on{background:var(--ink);color:var(--bg)}
 .danger{color:#B4533F}
@@ -461,6 +505,17 @@ body.selecting .toast{bottom:calc(130px + env(safe-area-inset-bottom,0px))}
 .editfab svg{width:19px;height:19px}
 .bedit{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--rock);color:var(--ink)}
 .bedit svg{width:16px;height:16px}
+.toolrow{display:none;align-items:center;gap:8px;flex-wrap:wrap} /* tools hidden for now: set back to display:flex to bring them back */
+.toolrow>span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.toolbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-weight:600;font-size:14px}
+.toolbtn svg{width:16px;height:16px}
+/* dragging list items */
+.prow[data-drag],.mcard[data-drag],.bcard[data-drag]>.bhead{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[data-drag].lifted{transform:scale(1.02);transition:transform .15s;box-shadow:0 8px 22px rgb(0 0 0/.16)}
+.dragsrc{opacity:.3}
+.dragghost{position:fixed;z-index:80;margin:0;pointer-events:none;background:var(--surface);color:var(--ink);border-radius:16px;box-shadow:0 14px 34px rgb(0 0 0/.28);opacity:.96;padding-inline:10px}
+.drop-before{box-shadow:0 -3px 0 0 var(--sage)!important}
+.drop-after{box-shadow:0 3px 0 0 var(--sage)!important}
 /* version number beside the name, so you can tell which update you're on (bump it with every update) */
 .brand h1 .ver{font-family:var(--f-body);font-size:11px;font-weight:600;color:var(--muted);margin-left:6px;letter-spacing:.02em;align-self:flex-start;margin-top:4px}
 .picker{display:grid;gap:10px}
@@ -547,7 +602,7 @@ body.has-fab .app{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 
 
 <div class="app">
-  <div class="brand"><h1><i></i>Pebbles<small class="ver">v1.7</small></h1><span style="display:flex;align-items:center;gap:10px"><span class="sync" id="sync">On this device</span><button class="gear" data-act="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div>
+  <div class="brand"><h1><i></i>Pebbles<small class="ver">v1.34</small></h1><span style="display:flex;align-items:center;gap:10px"><span class="sync" id="sync">On this device</span><button class="gear" data-act="settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div>
   <header class="top" id="top"></header>
   <main class="screen" id="screen"></main>
 </div>
@@ -558,6 +613,7 @@ body.has-fab .app{padding-bottom:calc(170px + env(safe-area-inset-bottom,0px))}
 <div id="sheet"></div>
 <div id="toast"></div>
 <div id="coach"></div>
+<div id="tour"></div>
 
 <script>
 const $ = (s) => document.querySelector(s);
@@ -588,6 +644,8 @@ const I = {
   arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
   leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
   timer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M10 3h4"/></svg>',
   cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',
   move: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 7l5 5-5 5"/><path d="M5 6v12"/></svg>',
@@ -635,6 +693,7 @@ function stamp() {
   return changed;
 }
 const dataOf = () => ({ mountains: S.mountains, boulders: S.boulders, pebbles: S.pebbles, dumps: S.dumps, gone: S.gone, prefs: S.prefs });
+function hasData(d) { return !!d && ["mountains", "boulders", "pebbles", "dumps"].some((k) => (d[k] || []).length); }
 const canon = (d) => JSON.stringify([KINDS.map((k) => [...(d[k] || [])].sort((a, b) => a.id < b.id ? -1 : 1)), Object.keys(d.gone || {}).sort().map((k) => [k, d.gone[k]]), d.prefs]);
 function mergeAll(cloud, local) {
   const gone = { ...(cloud.gone || {}) };
@@ -749,10 +808,10 @@ function line(list) {
   return [...list].sort((a, b) => (a.skip || 0) - (b.skip || 0) || idx.get(a.id) - idx.get(b.id));
 }
 function order(list) {
-  const base = list.map((p, i) => [p, i]).sort((a, b) => rank(a[0].when) - rank(b[0].when) || a[1] - b[1]);
+  const base = list.map((p, i) => [p, i]).sort((a, b) => rank(pw(a[0])) - rank(pw(b[0])) || a[1] - b[1]);
   const depth = new Map(), cnt = {};
   base.forEach(([p]) => { const k = p.b || "solo:" + p.id; cnt[k] = (cnt[k] ?? -1) + 1; depth.set(p.id, cnt[k]); });
-  const out = base.sort((a, b) => depth.get(a[0].id) - depth.get(b[0].id) || rank(a[0].when) - rank(b[0].when) || (a[0].skip || 0) - (b[0].skip || 0) || a[1] - b[1]).map(([p]) => p);
+  const out = base.sort((a, b) => depth.get(a[0].id) - depth.get(b[0].id) || rank(pw(a[0])) - rank(pw(b[0])) || (a[0].skip || 0) - (b[0].skip || 0) || a[1] - b[1]).map(([p]) => p);
   for (let i = 1; i < out.length; i++) {
     if (!out[i].b || out[i].b !== out[i - 1].b) continue;
     const j = out.findIndex((x, k) => k > i && x.b !== out[i - 1].b);
@@ -760,7 +819,7 @@ function order(list) {
   }
   return out;
 }
-const queue = () => line(S.pebbles.filter((p) => !p.done && inFocus(p) && (!(S.prefs.oneWhen || []).length || S.prefs.oneWhen.includes(p.when || "someday"))));
+const queue = () => line(S.pebbles.filter((p) => !p.done && inFocus(p) && (!(S.prefs.oneWhen || []).length || S.prefs.oneWhen.includes(pw(p)))));
 const shapeCount = () => S.dumps.length + S.boulders.filter((b) => !b.hidden && pebblesOf(b.id).length === 0 && boulderInFocus(b)).length;
 const checkCount = () => S.boulders.filter((b) => !b.hidden && exhausted(b) && boulderInFocus(b)).length;
 const tidyCount = () => shapeCount() + checkCount();
@@ -889,6 +948,7 @@ function guideArt(step) {
 /* ---------------- render ---------------- */
 function render(fromCloud) {
   if (!S.loading) {
+    if (!S.prefs.bwMig) { S.boulders.forEach((b) => { if (b.when) return; const ws = pebblesOf(b.id).filter((p) => !p.done).map((p) => p.when || "someday"); b.when = ws.length ? WHEN[Math.min(...ws.map(rank))] || "someday" : "someday"; }); S.prefs.bwMig = true; }
     if (!S.prefs.clearMig) { S.boulders.forEach((b) => { if (allDone(b)) b.cleared = true; }); S.prefs.clearMig = true; }
     S.boulders.forEach((b) => { if (b.cleared && pebblesOf(b.id).length && !allDone(b)) delete b.cleared; });
   }
@@ -919,6 +979,7 @@ function render(fromCloud) {
   placeMeadow();
   fitPile();
   bflyCheck();
+  tourDraw();
 }
 /* Do screens: grow the meadow up behind the pebble (or the timed-run card) so it sits in the grass; line the sunset up with the bush */
 function placeMeadow() {
@@ -936,11 +997,12 @@ function placeMeadow() {
     // "Your head is clear": float it halfway between the text box and the top of the bushes
     const msg = $(".skymsg"), box = $(".dumpbox");
     if (msg && box && back) { // measure from the lowest thing above it (the tip box, when it's showing)
-      msg.style.transform = ""; const above = $("#screen .hint") || box, top = above.getBoundingClientRect().bottom, sky = back.getBoundingClientRect().top - 60;
+      msg.style.transform = ""; const above = [box, ...document.querySelectorAll("#screen .hint")].reduce((a, b) => (b.getBoundingClientRect().bottom > a.getBoundingClientRect().bottom ? b : a)), top = above.getBoundingClientRect().bottom, sky = back.getBoundingClientRect().top - 60;
       const m = msg.getBoundingClientRect();
       // with the tip showing, tuck the phrase just under it; once the tip is gone, float it in the middle of the sky
       const floor = innerHeight - ($("#tabs")?.getBoundingClientRect().height || 88), want = above !== box ? top + 24 : (top + sky) / 2 - m.height / 2, shift = Math.round(want - m.top);
-      msg.style.transform = `translateY(${shift}px)`; }
+      msg.style.transform = `translateY(${shift}px)`;
+      const fr = $(".meadow .front"); msg.classList.toggle("ongrass", !!fr && want + m.height > fr.getBoundingClientRect().top - 30); }
   }
 }
 window.addEventListener("resize", placeMeadow);
@@ -955,7 +1017,7 @@ function fitPile() {
 }
 window.addEventListener("resize", fitPile);
 try { document.fonts && document.fonts.ready.then(placeMeadow); } catch (e) {}
-const hint = (k, text) => S.prefs.hintsOn !== false && S.hints[k] ? `<div class="hint">${I.leaf}<p>${text}</p><button data-act="hint" data-k="${k}">Got it</button></div>` : "";
+const hint = (k, text) => S.prefs.hintsOn !== false && S.hints[k] && !S.tour ? `<div class="hint">${I.leaf}<p>${text}</p><button data-act="hint" data-k="${k}">Got it</button></div>` : "";
 function trailOf(p) {
   const b = p.b && B(p.b); if (!b) return `<span class="trail">A pebble on its own</span>`;
   const ps = pebblesOf(b.id); const d = ps.filter((x) => x.done).length;
@@ -1022,7 +1084,7 @@ function pebbleDetail(p) {
   const nextUp = b ? order(ps.filter((x) => !x.done && x.id !== p.id)).slice(0, 3) : [];
   const ms = m ? mStats(m.id) : null;
   return `<div class="pdetail">
-    <div class="dl"><span>When</span><b>${whenLabel[p.when] || "Someday"}</b></div>
+    <div class="dl"><span>When</span><b>${whenLabel[pw(p)] || "Someday"}</b></div>
     <div class="dl"><span>Time</span><b>About ${p.mins || 10} min</b></div>
     <div class="dl"><span>Boulder</span><div>${b ? `<b><span class="mini-b"></span>${esc(b.name)}</b><small>${d} of ${ps.length} pebbles moved</small><span class="bar"><i style="width:${ps.length ? Math.round(d / ps.length * 100) : 0}%"></i></span>` : `<b>On its own</b>`}</div></div>
     ${m ? `<div class="dl"><span>Mountain</span><div><b><span class="mini-m"></span>${esc(m.name)}</b><small>${Math.round(ms.pct * 100)}% of the way up</small></div></div>` : ""}
@@ -1032,34 +1094,40 @@ function pebbleDetail(p) {
 // in Shape, tapping a pebble opens it right there to edit; tap it again to close
 function pebEditor(p) {
   return `<div class="pedit">
-    <input class="txtin" data-pe="text" data-id="${p.id}" value="${esc(p.text)}" autocomplete="off" aria-label="Tiny step">
-    <div><label>Chips away at</label>${boulderPicker("pe:" + p.id, p.text, p.b)}</div>
-    <div><label>When</label><div class="chips">${WHEN.map((w) => `<button type="button" class="chip small ${(p.when || "someday") === w ? "on" : ""}" data-act="pwhen" data-id="${p.id}" data-v="${w}">${whenLabel[w]}</button>`).join("")}</div></div>
-    <div><label>About how long</label><div class="chips">${[2, 5, 10, 15, 25, 45].map((m) => `<button type="button" class="chip small ${(p.mins || 10) === m ? "on" : ""}" data-act="pmins" data-id="${p.id}" data-v="${m}">${m} min</button>`).join("")}</div></div>
+    <span class="clrwrap"><input class="txtin" data-pe="text" data-id="${p.id}" value="${esc(p.text)}" autocomplete="off" placeholder="Tiny step" aria-label="Tiny step"><button type="button" class="clr" data-act="clrin" aria-label="Clear the text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
+    ${whenTime("pe:" + p.id, p.b ? null : p.when, p.mins, "pwhen", "pmins", ` data-id="${p.id}"`)}
     <div style="display:flex;justify-content:space-between;align-items:center"><button type="button" class="btn ghost danger" style="padding:8px 4px" data-act="pdel" data-id="${p.id}">${S.pdel === p.id ? "Tap again to delete" : "Delete"}</button>
       <button type="button" class="btn" style="padding:8px 16px" data-act="openp" data-id="${p.id}">Done</button></div></div>`;
 }
 // adding a pebble inside a boulder opens right there, like editing one
+/* when + how long, folded up: a calendar and a clock button; tap one to see its choices */
+function whenTime(key, when, mins, wAct, mAct, extra = "", small = true) {
+  const o = S.wtOpen && S.wtOpen.startsWith(key + "|") ? S.wtOpen.slice(key.length + 1) : "", c = small ? "chip small" : "chip";
+  const btn = (k, ic, lab, name) => `<button type="button" class="wtbtn ${o === k ? "on" : ""}" data-act="wtopen" data-k="${key}|${k}" aria-expanded="${o === k}" aria-label="${name}: ${lab}">${ic}<span>${lab}</span></button>`;
+  return `<div class="wt"><div class="wtrow">${when === null ? "" : btn("w", I.cal, whenLabel[when || "someday"] || "Someday", "When")}${mins === null ? "" : btn("m", I.clock, (mins || 10) + " min", "How long")}</div>
+    ${o === "w" ? `<div class="chips">${WHEN.map((w) => `<button type="button" class="${c} ${(when || "someday") === w ? "on" : ""}" data-act="${wAct}" data-v="${w}"${extra}>${whenLabel[w]}</button>`).join("")}</div>` : ""}
+    ${o === "m" ? `<div class="chips">${[2, 5, 10, 15, 25, 45].map((m) => `<button type="button" class="${c} ${(mins || 10) === m ? "on" : ""}" data-act="${mAct}" data-v="${m}"${extra}>${m} min</button>`).join("")}</div>` : ""}</div>`;
+}
 function newPebbleBox(b) {
   const n = S.newP;
   return `<div class="pbox"><div class="pedit" style="padding-left:2px;padding-top:12px">
-    <input class="txtin" id="npin" value="${esc(n.text || "")}" autocomplete="off" placeholder="e.g. Put one bag of clothes in the car" aria-label="New pebble for ${esc(b.name)}">
-    <div><label>When</label><div class="chips">${WHEN.map((w) => `<button type="button" class="chip small ${n.when === w ? "on" : ""}" data-act="npwhen" data-v="${w}">${whenLabel[w]}</button>`).join("")}</div></div>
-    <div><label>About how long</label><div class="chips">${[2, 5, 10, 15, 25, 45].map((m) => `<button type="button" class="chip small ${n.mins === m ? "on" : ""}" data-act="npmins" data-v="${m}">${m} min</button>`).join("")}</div></div>
-    <div style="display:flex;justify-content:space-between;align-items:center"><button type="button" class="btn ghost" style="padding:8px 4px" data-act="npclose">${n.added ? "Done" : "Cancel"}</button>
-      <button type="button" class="btn primary" style="padding:8px 18px" data-act="npadd">Add</button></div></div></div>`;
+    <span class="clrwrap"><input class="txtin" id="npin" value="${esc(n.text || "")}" autocomplete="off" placeholder="e.g. Put one bag of clothes in the car" aria-label="New pebble for ${esc(b.name)}"><button type="button" class="clr" data-act="clrin" data-for="npin" aria-label="Clear the text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
+    ${whenTime("np", null, n.mins, "npwhen", "npmins")}
+    <div style="display:flex;justify-content:flex-end;align-items:center"><span class="ibtns"><button type="button" class="ibtn" data-act="npadd" aria-label="Add this pebble and start another" title="Add another">${I.plus}</button><button type="button" class="ibtn primary" data-act="npdone" aria-label="Add this pebble and close" title="Done">${I.check}</button></span></div></div></div>`;
 }
 function pebRow(p, showTrail = true, selKind = "") {
   const b = p.b && B(p.b), inline = S.tab === "shape", open = inline && S.openP === p.id;
-  return `${open ? `<div class="pbox">` : ""}<div class="row prow ${open ? "open" : ""}"${selKind ? ` data-selid="${p.id}" data-selkind="${selKind}"` : ""}><button class="stone ${p.done ? "done" : ""}" style="--r:${shapeOf(p.id)}" data-act="toggle" data-id="${p.id}" aria-label="${p.done ? "Mark not done" : "Mark done"}: ${esc(p.text)}">${I.check}</button>
+  // which list it's in decides what dropping it into another list means (a new "when", a new boulder…)
+  const dg = S.tab === "do" ? "do" : p.done ? "fin" : !showTrail && p.b ? "b:" + p.b : "w:" + pw(p);
+  return `${open ? `<div class="pbox">` : ""}<div class="row prow ${open ? "open" : ""}" data-drag="p:${p.id}" data-dg="${dg}"${selKind ? ` data-selid="${p.id}" data-selkind="${selKind}"` : ""}><button class="stone ${p.done ? "done" : ""}" style="--r:${shapeOf(p.id)}" data-act="toggle" data-id="${p.id}" aria-label="${p.done ? "Mark not done" : "Mark done"}: ${esc(p.text)}">${I.check}</button>
     <button class="txt ${p.done ? "done" : ""}" data-act="${inline ? "openp" : "edit"}" data-id="${p.id}"${inline ? ` aria-expanded="${open}"` : ""}>${esc(p.text)}${showTrail && b ? `<span class="sub">${esc(b.name)}</span>` : ""}</button>
-    ${p.done ? "" : `<span class="tag ${p.when === "today" ? "today" : ""}">${whenLabel[p.when] || "Someday"}</span>`}</div>${open ? pebEditor(p) + "</div>" : ""}`;
+    ${p.done || (!showTrail && p.b) ? "" : `<span class="tag ${pw(p) === "today" ? "today" : ""}">${whenLabel[pw(p)] || "Someday"}</span>`}</div>${open ? pebEditor(p) + "</div>" : ""}`;
 }
 
 /* ---------------- timed run ---------------- */
 const fmtDur = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}`;
 const fmtClock = (ms) => new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-const runQueue = () => line(S.pebbles.filter((p) => !p.done && (!S.prefs.runWhen.length || S.prefs.runWhen.includes(p.when || "someday")) && inFocus(p) && (!S.run || p.id !== S.run.pid)));
+const runQueue = () => line(S.pebbles.filter((p) => !p.done && (!S.prefs.runWhen.length || S.prefs.runWhen.includes(pw(p))) && inFocus(p) && (!S.run || p.id !== S.run.pid)));
 const runLeft = () => { const r = S.run; return !r ? 0 : r.over ? 0 : r.paused ? r.left : Math.max(0, r.end - Date.now()); };
 const finishAt = () => Date.now() + runLeft() + runQueue().reduce((a, p) => a + (p.mins || 10), 0) * 60000;
 function startPebble(p, count) {
@@ -1191,7 +1259,7 @@ function movedToday(open) {
   return `<details ${open ? "open" : ""}><summary class="eyebrow" style="cursor:pointer;padding:4px 0">Moved today · ${list.length}</summary><div class="upnext">${list.map((p) => pebRow(p)).join("")}</div>
     <p style="margin:4px 2px 0;font-size:13px;color:var(--muted)">Tap a green stone to put a pebble back.</p></details>`;
 }
-const runRow = (p) => { const b = p.b && B(p.b); return `<div class="row prow"><span class="stone" style="--r:${shapeOf(p.id)};border-color:var(--pebble)"></span><button class="txt" data-act="edit" data-id="${p.id}">${esc(p.text)}<span class="sub">${b ? esc(b.name) : "On its own"} · ${whenLabel[p.when] || "Someday"}</span></button>${minsBtn(p)}</div>`; };
+const runRow = (p) => { const b = p.b && B(p.b); return `<div class="row prow" data-drag="p:${p.id}" data-dg="do"><span class="stone" style="--r:${shapeOf(p.id)};border-color:var(--pebble)"></span><button class="txt" data-act="edit" data-id="${p.id}">${esc(p.text)}<span class="sub">${b ? esc(b.name) : "On its own"} · ${whenLabel[p.when] || "Someday"}</span></button>${minsBtn(p)}</div>`; };
 function viewRun() {
   const r = S.run; const q = runQueue();
   const autoRow = `<label class="toggle"><input type="checkbox" id="autoin" data-act="auto" ${S.prefs.auto ? "checked" : ""}><span>When time's up, mark it done and roll into the next pebble</span></label>`;
@@ -1239,13 +1307,30 @@ function viewRun() {
 
 // each rock in the pile gets one of six stone colors; neighbours never match
 function pileColors() { let prev = -1; return S.dumps.map((d) => { let c = hashId(d.id + "rock") % 9; if (c === prev) c = (c + 2 + (hashId(d.text) % 5)) % 9; prev = c; return [d, c]; }); }
+/* Where you open Pebbles decides whether your data sticks. A browser tab (especially on iPhone) or an app's built-in browser can lose it;
+   the Home Screen app keeps it. Outside Claude, show a gentle notice when we're somewhere risky. */
+function placeTip() {
+  if (window.claude || LS.get("pebbles-placetip", false)) return "";
+  const ua = navigator.userAgent || "", ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const standalone = navigator.standalone || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
+  const inApp = /FBAN|FBAV|Instagram|Line\/|Snapchat|LinkedInApp|GSA\/|Pinterest|TikTok|musical_ly|Twitter/i.test(ua);
+  const mobile = ios || /Android/i.test(ua);
+  let msg = "";
+  if (inApp) msg = "You're viewing Pebbles inside another app, and it may not keep your pebbles. Open this page in Safari or Chrome, then add it to your Home Screen.";
+  else if (ios && !standalone) msg = "Keep your pebbles safe: tap <b>Share</b>, then <b>Add to Home Screen</b>, and always open Pebbles from that icon. Safari can clear a website's data if you don't visit for a while.";
+  else if (mobile && !standalone) msg = "To keep your pebbles safe, add Pebbles to your home screen (browser menu, then <b>Add to Home screen</b>) and open it from there.";
+  else if (standalone && !hasData(dataOf())) msg = "Used Pebbles in your browser before? The Home Screen app keeps its own copy, so bring your pebbles over once with <b>Move my data</b> in Settings.";
+  if (!msg) return "";
+  return `<div class="hint placetip">${I.leaf}<p>${msg}</p><button data-act="placetipok">Got it</button></div>`;
+}
 function viewDump() {
   const pile = pileColors().reverse(); // newest rock lands on top of the heap
   return `<div class="sky" id="sky" aria-hidden="true"></div><div class="meadow" aria-hidden="true"><div class="g back"></div><div class="g front"></div></div>
     <div style="margin-top:clamp(12px,8vh,80px)"><h1 style="font-size:28px">Empty your pockets</h1></div>
-    <form class="dumpbox" data-form="dump"><input id="dumpin" placeholder="What's on your mind?" autocomplete="off" aria-label="New thought"><button class="round plus" style="box-shadow:none" aria-label="Add to pile">${I.plus}</button></form>
+    <form class="dumpbox" data-form="dump"><span class="clrwrap"><input id="dumpin" placeholder="What's on your mind?" autocomplete="off" aria-label="New thought"><button type="button" class="clr" data-act="clrin" aria-label="Clear the text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span><button class="round plus" style="box-shadow:none" aria-label="Add to pile">${I.plus}</button></form>
+    ${placeTip()}
     ${hint("dump", "Don't sort while you dump. You'll decide what's a mountain, a boulder or a pebble later, in Shape.")}
-    <div class="section-h" style="justify-content:flex-end;min-height:8px">${S.dumps.length ? `<button class="btn primary" style="padding:10px 18px;font-size:15px" data-act="tidy">Shape the pile ${I.arrow}</button>` : ""}</div>
+    <div class="section-h" style="justify-content:flex-end;min-height:8px">${S.dumps.length ? `<button class="btn primary" style="padding:10px 18px;font-size:15px" data-act="tidy" data-v="pile">Shape the pile ${I.arrow}</button>` : ""}</div>
     ${S.dumps.length ? `<div class="pile">${pile.map(([d, c]) => `<div class="loose s${c}" style="--rot:${(hashId(d.id) % 9) - 4}deg"><span class="lt">${esc(d.text)}</span><button data-act="deldump" data-id="${d.id}" aria-label="Remove ${esc(d.text)}">×</button></div>`).join("")}</div>`
       : `<div class="skymsg ${S.dumpEnter ? "fadein" : ""}">Your head is clear. Nice.</div>`}`;
 }
@@ -1268,7 +1353,7 @@ function viewShape() {
     const ms = S.mountains.filter((m) => !m.done && (!f.length || f.includes(m.id)) && mHit(m));
     body = `<div class="list">
       ${!f.length ? `<button class="addp" style="border:0;background:var(--surface2);border-radius:18px;padding:14px" data-act="add" data-kind="mountain"><span class="mini-m" style="width:26px;height:20px"></span>${ms.length ? "Add a mountain" : "Add your first mountain, a big goal. Then move boulders onto it."}</button>` : ""}
-${ms.map((m) => { const s = mStats(m.id); return `<button class="mcard" data-act="openm" data-id="${m.id}">${mountainSVG(s.pct, { v: mtnV(m) })}
+${ms.map((m) => { const s = mStats(m.id); return `<button class="mcard" data-act="openm" data-id="${m.id}" data-drag="m:${m.id}" data-dg="m">${mountainSVG(s.pct, { v: mtnV(m) })}
       <span style="flex:1;min-width:0"><h3>${esc(m.name)}</h3><p>${s.bs ? `${s.bc} of ${s.bs} boulders cleared · ${s.pd} of ${s.ps} pebbles` : "No boulders yet"}</p><span class="bar"><i style="width:${Math.round(s.pct * 100)}%"></i></span></span></button>`; }).join("")}
       ${f.length && !ms.length ? `<div class="empty">Your Focus is on Loose boulders only.</div>` : ""}
       ${done.length ? `<div class="section-h" style="margin-top:8px"><h2 style="font-size:18px">Summited</h2><span class="eyebrow">${done.length}</span></div>${done.map((m) => `<button class="mcard" data-act="openm" data-id="${m.id}" style="opacity:.85">${mountainSVG(1, { v: mtnV(m) })}<span style="flex:1;min-width:0"><h3>${esc(m.name)}</h3><p style="display:flex;gap:6px;align-items:center">${FLAG.replace('width="20" height="20"', 'width="15" height="15"')}Summited ${new Date(m.doneAt || Date.now()).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</p></span></button>`).join("")}` : ""}</div>`;
@@ -1282,8 +1367,8 @@ ${ms.map((m) => { const s = mStats(m.id); return `<button class="mcard" data-act
     if (!S.sel) body = `<button class="addp" style="border:0;background:var(--surface2);border-radius:18px;padding:14px;margin-bottom:10px;width:100%" data-act="add" data-kind="boulder"><span class="boulder-ico empty" style="width:26px;height:22px"></span>Add a boulder</button>` + body;
   } else {
     const ps = S.pebbles.filter((p) => !p.hidden && inFocus(p) && pebHit(p));
-    const open = order(ps.filter((p) => !p.done)), done = ps.filter((p) => p.done);
-    const groups = WHEN.map((w) => [whenLabel[w], open.filter((p) => (p.when || "someday") === w)]).filter(([, l]) => l.length);
+    const open = ps.filter((p) => !p.done), done = ps.filter((p) => p.done);
+    const groups = WHEN.map((w) => [whenLabel[w], open.filter((p) => pw(p) === w)]).filter(([, l]) => l.length);
     if (done.length) groups.push(["Finished", done]);
     body = groups.length ? groups.map(([l, list]) => `<div class="section-h">${S.sel ? groupCk(list.map((p) => p.id), l) : `<h2 style="font-size:18px">${l}</h2>`}<span class="eyebrow">${list.length}</span></div><div class="bcard" style="padding-block:2px">${list.map((p) => S.sel ? pebbleSel(p) : pebRow(p, true, "pebbles")).join("")}</div>`).join("")
       : `<div class="empty">${qText() ? `No pebbles match “${esc(S.q.trim())}”.` : "No pebbles here yet."}</div>`;
@@ -1294,8 +1379,9 @@ ${ms.map((m) => { const s = mStats(m.id); return `<button class="mcard" data-act
     ${loosePebbles().length && S.boulders.some((b) => !b.hidden) ? `<button class="tidy place" data-act="placeflow"><span class="n">${loosePebbles().length}</span><span><h3>Place loose pebbles</h3><p>${loosePebbles().length === 1 ? "1 pebble isn't" : `${loosePebbles().length} pebbles aren't`} on a boulder yet. Pick a home for each, one at a time.</p></span><span class="go">${I.arrow}</span></button>` : ""}
     ${hint("shape", "Shaping is where big things get small. A pebble is something you could start in the next five minutes and finish in one sitting.")}
     ${tabs}
+    ${S.sel ? "" : `<div class="toolrow"><span>Tools</span><button class="toolbtn" data-act="tooltime">${I.timer}Time it</button></div>`}
     ${view === "mountains" ? "" : S.sel ? groupCk(view === "boulders" ? S.boulders.filter((b) => !b.hidden && boulderInFocus(b)).map((b) => b.id) : S.pebbles.filter((p) => !p.hidden && inFocus(p)).map((p) => p.id), `All ${view}`, "all")
-      : `<div class="chiprow-h">${fin ? `<button class="btn" style="padding:8px 14px;font-size:14px" data-act="clearfin">${I.check}Clear ${fin} finished</button>` : `<span style="font-size:13px;color:var(--muted)">Hold a row to select it</span>`}<button class="btn" style="padding:8px 14px;font-size:14px" data-act="selstart">Select</button></div>`}
+      : `<div class="chiprow-h">${fin ? `<button class="btn" style="padding:8px 14px;font-size:14px" data-act="clearfin">${I.check}Clear ${fin} finished</button>` : `<span></span>`}<button class="btn" style="padding:8px 14px;font-size:14px" data-act="selstart">Select</button></div>`}
     ${body}`;
 }
 /* ---------------- select mode & bulk edits ---------------- */
@@ -1350,14 +1436,14 @@ function bulkApply(op, v) {
   const now = Date.now(); let msg = "";
   if (peb) {
     const ps = sel.ids.map(P).filter(Boolean);
-    if (op === "when") { ps.forEach((p) => p.when = v); msg = `moved to ${whenLabel[v]}`; }
+    if (op === "when") { const loose = ps.filter((p) => !p.b); loose.forEach((p) => p.when = v); msg = loose.length === ps.length ? `moved to ${whenLabel[v]}` : `: loose ones moved to ${whenLabel[v]}. Pebbles on a boulder follow their boulder`; }
     if (op === "time") { ps.forEach((p) => p.mins = +v); msg = `set to ${v} min`; }
     if (op === "move") { ps.forEach((p) => { p.b = v || null; }); msg = v ? `moved onto ${B(v).name}` : "moved to Pebbles on their own"; }
     if (op === "done") { ps.forEach((p) => { if (!p.done) { p.done = true; p.doneAt = now; } }); msg = "marked done"; }
     if (op === "delete") { const del = new Set(sel.ids); S.pebbles = S.pebbles.filter((p) => !del.has(p.id)); msg = "deleted"; }
   } else {
     const bs = sel.ids.map(B).filter(Boolean);
-    if (op === "when") { bs.forEach((b) => { b.when = v; pebblesOf(b.id).forEach((p) => { if (!p.done) p.when = v; }); }); msg = `moved to ${whenLabel[v]}`; }
+    if (op === "when") { bs.forEach((b) => { b.when = v; }); msg = `moved to ${whenLabel[v]}`; }
     if (op === "move") { bs.forEach((b) => b.m = v || null); msg = v ? `moved onto ${M(v).name}` : "moved to Loose boulders"; }
     if (op === "delete") { const del = new Set(sel.ids); S.pebbles = S.pebbles.filter((p) => !del.has(p.b)); S.boulders = S.boulders.filter((b) => !del.has(b.id)); msg = "deleted"; }
   }
@@ -1371,10 +1457,10 @@ function boulderCard(b, compact) {
   const vis = ps.filter((p) => !p.hidden);
   const state = cleared(b) ? "clear" : ps.length === 0 ? "empty" : "";
   const openUp = !compact || S.openB[b.id] || (qText() && !hit(b.name) && ps.some((p) => hit(p.text)));
-  return `<div class="bcard"${compact ? ` data-selid="${b.id}" data-selkind="boulders"` : ""}><div class="bhead"><button class="boulder-ico bcheck ${state}" data-act="checkbo" data-id="${b.id}" aria-pressed="${state === "clear"}" aria-label="${state === "clear" ? "Mark not done" : "Mark done"}: ${esc(b.name)}">${I.check}</button><button class="name" data-act="${compact ? "openb" : "editb"}" data-id="${b.id}"${compact ? ` aria-expanded="${!!openUp}"` : ""}><h3>${esc(b.name)}</h3><small>${ps.length ? (state === "clear" ? "Cleared" : `${d} of ${ps.length} pebbles moved`) : "Still one heavy piece"}${b.when && b.when !== "someday" ? ` · ${whenLabel[b.when]}` : ""}</small></button>
+  return `<div class="bcard" data-drag="b:${b.id}" data-dg="m:${b.m || ""}"${compact ? ` data-selid="${b.id}" data-selkind="boulders"` : ""}><div class="bhead"><button class="boulder-ico bcheck ${state}" data-act="checkbo" data-id="${b.id}" aria-pressed="${state === "clear"}" aria-label="${state === "clear" ? "Mark not done" : "Mark done"}: ${esc(b.name)}">${I.check}</button><button class="name" data-act="${compact ? "openb" : "editb"}" data-id="${b.id}"${compact ? ` aria-expanded="${!!openUp}"` : ""}><h3>${esc(b.name)}</h3><small>${ps.length ? (state === "clear" ? "Cleared" : `${d} of ${ps.length} pebbles moved`) : "Still one heavy piece"}${b.when && b.when !== "someday" ? ` · ${whenLabel[b.when]}` : ""}</small></button>
     ${ps.length === 0 ? `<button class="need" data-act="breakb" data-id="${b.id}">Break it down</button>` : exhausted(b) ? `<button class="need" data-act="checkb" data-id="${b.id}">Finished?</button>` : compact && openUp ? `<button class="bedit" data-act="editb" data-id="${b.id}" aria-label="Edit this boulder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg></button>` : ""}</div>
     ${openUp ? `${vis.map((p) => pebRow(p, false)).join("")}
-    ${ps.length ? (S.tab === "shape" && S.newP && S.newP.b === b.id ? newPebbleBox(b) : `<button class="addp" data-act="${S.tab === "shape" ? "addinb" : "add"}" data-b="${b.id}"><span class="stone"></span>Add a pebble</button>`) : ""}` : ""}</div>`;
+    ${S.tab === "shape" && S.newP && S.newP.b === b.id ? newPebbleBox(b) : `<button class="addp" data-act="${S.tab === "shape" ? "addinb" : "add"}" data-b="${b.id}"><span class="stone"></span>${ps.length ? "Add a pebble" : "Add its first pebble"}</button>`}` : ""}</div>`;
 }
 const FLAG = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2.5 4L16 12H5" fill="currentColor"/></svg>`;
 /* the summit: a dramatic finish for a whole mountain */
@@ -1403,8 +1489,8 @@ function viewMountain(mid) {
     ${m.done ? `<button class="mini-link" style="align-self:flex-start" data-act="unsummit" data-id="${mid}">Not quite done? Reopen this mountain</button>` : `<button class="btn primary summitbtn" data-act="summit" data-id="${mid}">${FLAG}Plant your flag on the summit</button>`}
     ${finCount() ? `<div class="chiprow-h"><span style="font-size:14px;color:var(--muted)">${finCount()} finished showing</span><button class="btn" style="padding:8px 14px;font-size:14px" data-act="clearfin">${I.check}Clear finished</button></div>` : ""}
     ${bs.some((b) => b.hidden) ? `<p style="margin:0;font-size:14px;color:var(--muted)">${bs.filter((b) => b.hidden).length} cleared boulder${bs.filter((b) => b.hidden).length > 1 ? "s" : ""} tucked away. They still count toward the climb.</p>` : ""}
-    <div class="list">${bs.filter((b) => !b.hidden).map((b) => boulderCard(b)).join("")}
-      <button class="addp" style="border:0;background:var(--surface2);border-radius:18px;padding:14px" data-act="add" data-kind="boulder" data-m="${mid}"><span class="boulder-ico empty" style="width:26px;height:22px"></span>Add a boulder to this mountain</button></div>`;
+    <div class="list"><button class="addp" style="border:0;background:var(--surface2);border-radius:18px;padding:14px" data-act="add" data-kind="boulder" data-m="${mid}"><span class="boulder-ico empty" style="width:26px;height:22px;flex:none"></span>Add a boulder to this mountain</button>
+      ${bs.filter((b) => !b.hidden).map((b) => boulderCard(b)).join("")}</div>`;
 }
 
 const GUIDE = [
@@ -1419,18 +1505,20 @@ function viewGuide() {
     <div class="ov-top"><div class="dots">${GUIDE.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div><button class="btn ghost" data-act="closeguide">Skip</button></div>
     <div class="guide-art">${guideArt(i)}</div>
     <h1>${h}</h1><p>${p}</p>
+    ${i === 0 ? `<button class="tutcta" data-act="tourstart"><span class="tutic">${I.leaf}</span><span><b>Take the hands-on tutorial</b><small>Make your first mountain, boulder and pebble, and see everything Pebbles can do.</small></span>${I.arrow}</button>` : ""}
     ${last ? `<div class="three"><div><b>Dump</b><span>Get everything out of your head.</span></div><div><b>Shape</b><span>Sort it and break it into pebbles.</span></div><div><b>Do</b><span>Move one pebble at a time.</span></div></div>` : ""}
     <div class="spacer"></div>
     <div class="foot">${i ? `<button class="btn ghost" data-act="gprev">Back</button>` : "<span></span>"}
-      <button class="btn primary" data-act="${last ? "closeguide" : "gnext"}">${last ? "Start climbing" : "Next"}</button></div>
+      ${last ? `<span style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" data-act="tourstart">Take the tutorial</button><button class="btn primary" data-act="closeguide">Start climbing</button></span>` : `<button class="btn primary" data-act="gnext">Next</button>`}</div>
   </div></div>`;
 }
 
 /* ---------------- tidy-up card run ---------------- */
-const firstStep = (it) => it.kind === "dump" ? "size" : it.kind === "check" ? "check" : "break";
+const firstStep = (it) => it.kind === "dump" ? "size" : it.kind === "check" ? "check" : !B(it.id)?.when ? "bwhen" : "break";
 function startTidy(onlyBoulder, mode) {
   const ob = onlyBoulder && B(onlyBoulder);
   const items = ob ? [{ kind: exhausted(ob) ? "check" : "boulder", id: ob.id }]
+    : mode === "pile" ? S.dumps.map((d) => ({ kind: "dump", id: d.id })) // from Dump: just the pile, nothing else
     : mode === "check" ? S.boulders.filter((b) => !b.hidden && exhausted(b) && boulderInFocus(b)).map((b) => ({ kind: "check", id: b.id }))
     : [...S.dumps.map((d) => ({ kind: "dump", id: d.id })), ...S.boulders.filter((b) => !b.hidden && pebblesOf(b.id).length === 0 && boulderInFocus(b)).map((b) => ({ kind: "boulder", id: b.id }))];
   if (!items.length) return;
@@ -1466,11 +1554,11 @@ function boulderOptions(act) {
 }
 function viewTidy() {
   const t = S.tidy; const n = t.items.length;
-  const top = `<div class="ov-top"><div style="display:flex;align-items:center;gap:12px;min-width:0">${t.hist.length ? `<button class="back" data-act="tidyback">${I.back}Back</button>` : ""}<div class="dots">${n > 1 && n <= 10 ? t.items.map((_, k) => `<i class="${k === t.i ? "on" : ""}"></i>`).join("") : `<span class="eyebrow">${Math.min(t.i + 1, n)} of ${n}</span>`}</div></div><button class="btn ghost" data-act="closetidy">Close</button></div>`;
+  const top = `<div class="ov-top"><div style="display:flex;align-items:center;gap:12px;min-width:0">${t.hist.length ? `<button class="back" data-act="tidyback">${I.back}Back</button>` : ""}<div class="dots">${n > 1 && n <= 10 ? t.items.map((_, k) => `<i class="${k === t.i ? "on" : ""}"></i>`).join("") : `<span class="eyebrow">${Math.min(t.i + 1, n)} of ${n}</span>`}</div></div>${t.step === "end" ? "" : `<button class="btn ghost" data-act="closetidy">Close</button>`}</div>`;
   if (t.step === "end") return `<div class="overlay"><div class="ov-in">${top}
     <div class="guide-art">${guideArt(3)}</div><h1 style="font-size:30px">${t.mode === "check" ? "All checked" : "All shaped"}</h1>
     <p style="margin:0;color:var(--muted);font-size:17px">${[t.cleared ? `You cleared ${t.cleared} boulder${t.cleared > 1 ? "s" : ""}.` : "", t.made ? `You made ${t.made} new pebble${t.made > 1 ? "s" : ""}.` : ""].filter(Boolean).join(" ") || "Everything has a place."} The next step is always small now.</p>
-    <div class="spacer" style="flex:1"></div><button class="btn primary" style="align-self:stretch;justify-content:center" data-act="godo">Go move a pebble</button></div></div>`;
+    <button class="btn primary" style="align-self:stretch;justify-content:center;margin-top:8px" data-act="closetidy">Done</button></div></div>`;
   const it = t.items[t.i];
   const bo = it.kind === "boulder" || it.kind === "check" ? B(it.id) : null;
   const name = it.kind === "dump" ? S.dumps.find((d) => d.id === it.id)?.text : bo?.name;
@@ -1495,11 +1583,15 @@ function viewTidy() {
       ${boulderOptions("helps")}</div>`;
   else if (t.step === "break") body = `<p class="q">${bo && pebblesOf(bo.id).length ? "All its pebbles are moved. What's the next small step?" : "Break it into pebbles. What's the very first small step?"}</p>
       <div class="newp">${t.tmp.list.map((x, k) => `<div class="row"><span class="stone" style="--r:${SHAPES[k % 5]}"></span><span class="txt">${esc(x)}</span><button class="btn ghost" style="padding:4px 8px" data-act="unp" data-k="${k}" aria-label="Remove">×</button></div>`).join("")}</div>
-      <form class="field" data-form="pebble"><input id="pin" placeholder="${t.tmp.list.length ? "And then…" : "e.g. Look up three ideas online"}" autocomplete="off" aria-label="New pebble"><button class="btn primary">Add</button></form>
+      <form class="field" data-form="pebble"><span class="clrwrap"><input id="pin" placeholder="${t.tmp.list.length ? "And then…" : "e.g. Look up three ideas online"}" autocomplete="off" aria-label="New pebble"><button type="button" class="clr" data-act="clrin" aria-label="Clear the text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span><button class="btn primary" aria-label="Add this pebble" title="Add">${I.plus}</button></form>
       <div class="starters">${[["Set a 5-minute timer", "Spend 5 minutes on: {t}"], ["Do one small piece", "Do one small part of: {t} – "], ["Just get ready", "Get out what I need for: {t}"], ["Find the first step", "Figure out the first step for: {t}"], ["Make a messy version", "Do a quick, messy version of: {t}"], ["Schedule it", "Pick a day and time for: {t}"], ["Ask for help", "Text someone to help with: {t}"]].map(([l, tpl]) => `<button data-act="starter" data-v="${esc(tpl.replace("{t}", name || "it"))}">${l}</button>`).join("")}</div>
       ${hint("brk", "Still feels heavy? Break it again. Could you start it in the next five minutes? Then it's a pebble.")}`;
   else if (t.step === "when") body = `<p class="q">When would you like to move ${t.tmp.list.length > 1 ? "these pebbles" : "this pebble"}?</p><div class="opt">
       ${WHEN.map((w) => `<button class="chip" data-act="when" data-v="${w}">${whenLabel[w]}</button>`).join("")}</div>`;
+  else if (t.step === "bwhen") body = `<p class="q">When do you want to have this boulder done?</p><div class="opt">
+      ${WHEN.map((w) => `<button class="chip" data-act="bwhen" data-v="${w}">${whenLabel[w]}</button>`).join("")}</div><p style="margin:0;font-size:14px;color:var(--muted)">Its pebbles will follow this timing.</p>`;
+  else if (t.step === "mins") body = `<p class="q">About how long do you think ${t.tmp.list.length > 1 ? "each one" : "it"} will take?</p><div class="opt">
+      ${[2, 5, 10, 15, 25, 45].map((m) => `<button class="chip" data-act="tmins" data-v="${m}">${m} min</button>`).join("")}</div>`;
   const kindLabel = it.kind === "check" ? "Boulder · all pebbles moved" : it.kind === "boulder" || t.tmp.kind === "boulder" ? "Boulder" : t.tmp.kind === "pebble" ? "Pebble" : "From the pile";
   return `<div class="overlay" role="dialog" aria-label="Shape"><div class="ov-in">${top}
     <div class="card"><span class="eyebrow">${esc(kindLabel)}</span><div class="item">${esc(name || "")}</div>${body}</div>
@@ -1510,7 +1602,7 @@ function viewTidy() {
 
 /* ---------------- sheets ---------------- */
 let sheet = null;
-function openSheet(s) { sheet = s; renderSheet(); }
+function openSheet(s) { sheet = s; S.wtOpen = null; renderSheet(); }
 function closeSheet() { sheet = null; $("#sheet").innerHTML = ""; }
 // cleared boulders still showing (e.g. you confirmed "finished" after its pebbles were already tucked away)
 const clearableBoulders = () => S.boulders.filter((b) => !b.hidden && cleared(b) && boulderInFocus(b) && (!S.mountain || b.m === S.mountain));
@@ -1529,19 +1621,19 @@ function renderSheet() {
   const s = sheet; const edit = !!s.id;
   const title = edit ? `Edit ${s.kind}` : `Add a ${s.kind}`;
   const ar = areas();
-  $("#sheet").innerHTML = `<div class="sheet-bg" data-act="closesheet"><form class="sheet" data-form="sheet" role="dialog" aria-label="${title}"><span class="grab"></span>
-    <h2>${title}</h2>
-    <div><label for="stext">${s.kind === "mountain" ? "Big goal" : s.kind === "boulder" ? "Main task" : "Tiny step"}</label><input class="txtin" id="stext" value="${esc(s.text || "")}" autocomplete="off" placeholder="${s.kind === "mountain" ? "e.g. Launch Reading Therapy online" : s.kind === "boulder" ? "e.g. Clean out the closet" : "e.g. Put one bag of clothes in the car"}"></div>
-    ${s.kind === "pebble" ? `<div><label>Chips away at</label>${boulderPicker("sheet", s.text, s.b)}</div>
-      <div><label>When</label><div class="chips">${WHEN.map((w) => `<button type="button" class="chip ${s.when === w ? "on" : ""}" data-act="swhen" data-v="${w}">${whenLabel[w]}</button>`).join("")}</div></div>
-      <div><label>About how long</label><div class="chips">${[2, 5, 10, 15, 25, 45].map((m) => `<button type="button" class="chip ${(s.mins || 10) === m ? "on" : ""}" data-act="smins" data-v="${m}">${m} min</button>`).join("")}</div></div>` : ""}
-    ${s.kind === "boulder" ? `<div><label for="smsel">On which mountain</label><select id="smsel"><option value="">None yet (loose boulder)</option>${[...S.mountains].sort((a, b) => alpha(a.name, b.name)).map((m) => `<option value="${m.id}" ${m.id === s.m ? "selected" : ""}>${esc(m.name)}</option>`).join("")}</select></div>
+  const was = $("#sheet form.sheet"), keepTop = was ? was.scrollTop : 0; // already open: redraw in place, no fade or slide
+  $("#sheet").innerHTML = `<div class="sheet-bg${was ? " still" : ""}" data-act="closesheet"><form class="sheet" data-form="sheet" role="dialog" aria-label="${title}"><span class="grab"></span>
+    <div class="shead"><h2>${title}</h2><span class="ibtns">${edit ? "" : `<button type="button" class="ibtn" data-act="smore" aria-label="Add this ${s.kind} and start another" title="Add another">${I.plus}</button>`}<button class="ibtn primary" aria-label="${edit ? "Save" : `Add this ${s.kind} and close`}" title="Done">${I.check}</button></span></div>${s.added ? `<p class="sadded">${I.check}<span>Added “${esc(s.added)}”. What's next?</span></p>` : ""}
+    <div><label for="stext">${s.kind === "mountain" ? "Big goal" : s.kind === "boulder" ? "Main task" : "Tiny step"}</label><span class="clrwrap"><input class="txtin" id="stext" value="${esc(s.text || "")}" autocomplete="off" placeholder="${s.kind === "mountain" ? "e.g. Launch Reading Therapy online" : s.kind === "boulder" ? "e.g. Clean out the closet" : "e.g. Put one bag of clothes in the car"}"><button type="button" class="clr" data-act="clrin" data-for="stext" aria-label="Clear the text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span></div>
+    ${s.kind === "pebble" ? `
+      ${whenTime("sheet", s.b ? null : s.when, s.mins, "swhen", "smins", "", false)}` : ""}
+    ${s.kind === "boulder" ? `${whenTime("sheet", s.when, null, "swhen", null, "", false)}<div><label for="smsel">On which mountain</label><select id="smsel"><option value="">None yet (loose boulder)</option>${[...S.mountains].sort((a, b) => alpha(a.name, b.name)).map((m) => `<option value="${m.id}" ${m.id === s.m ? "selected" : ""}>${esc(m.name)}</option>`).join("")}</select></div>
       ${ar.length ? `<div><label for="sasel">Area of life</label><select id="sasel"><option value="">None</option>${ar.map((a) => `<option ${a === s.cat ? "selected" : ""}>${esc(a)}</option>`).join("")}</select></div>` : ""}
-      ${edit ? "" : `<p style="margin:0;font-size:14px;color:var(--muted)">You'll break it into pebbles next.</p>`}` : ""}
+      ` : ""}
     ${s.kind === "mountain" && edit ? `<p style="margin:0;font-size:14px;color:var(--muted)">Deleting a mountain keeps its boulders. They go back to Loose boulders.</p>` : ""}
-    <div class="foot" style="margin-top:4px">${edit ? `<button type="button" class="btn ghost danger" data-act="sdel">${s.confirm ? (s.kind === "boulder" && pebblesOf(s.id).length ? `Delete it and its ${pebblesOf(s.id).length} pebbles?` : "Tap again to delete") : "Delete"}</button>` : `<button type="button" class="btn ghost" data-act="closesheet">Cancel</button>`}
-      <button class="btn primary">${edit ? "Save" : "Add"}</button></div>
+    ${edit ? `<div class="foot" style="margin-top:4px"><button type="button" class="btn ghost danger" data-act="sdel">${s.confirm ? (s.kind === "boulder" && pebblesOf(s.id).length ? `Delete it and its ${pebblesOf(s.id).length} pebbles?` : "Tap again to delete") : "Delete"}</button></div>` : ""}
   </form></div>`;
+  if (was) $("#sheet form.sheet").scrollTop = keepTop;
   if (!s.noFocus) setTimeout(() => $("#stext")?.focus(), 30);
   s.noFocus = false;
 }
@@ -1583,6 +1675,7 @@ function tickTimer() {
   if (tx) { const s = Math.ceil(left / 1000); tx.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
   if (left <= 0) { stopTimer(); chime(); render(); toast(`<span><b>Time's up</b>Done with this pebble, or keep going?</span>`); }
 }
+const pw = (p) => { const b = p.b && B(p.b); return (b ? b.when : p.when) || "someday"; };
 const newPebble = (o) => ({ id: uid(), text: "", b: null, when: "today", done: false, skip: 0, mins: 10, ...o });
 
 /* ---------------- boulder picker: suggestions first, then search every boulder, or make a new one ---------------- */
@@ -1611,7 +1704,7 @@ function boulderPicker(ctx, text, current) {
     groups.push(["Loose boulders", S.boulders.filter((b) => !b.m && !b.hidden && match(b))]);
     const shown = groups.filter(([, bs]) => bs.length);
     const exact = S.boulders.some((b) => b.name.toLowerCase() === ql);
-    list = `<div class="picksearch"><input class="txtin" type="search" data-pickq="${ctx}" value="${esc(S.pickQ[ctx] || "")}" placeholder="Search boulders, or type a new one" autocomplete="off" aria-label="Search boulders"></div>
+    list = `<div class="picksearch"><span class="clrwrap"><input class="txtin" type="search" data-pickq="${ctx}" value="${esc(S.pickQ[ctx] || "")}" placeholder="Search boulders, or type a new one" autocomplete="off" aria-label="Search boulders"><button type="button" class="clr" data-act="clrin" aria-label="Clear the text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span></div>
       <div class="picklist">${shown.map(([l, bs]) => `<div class="pickgroup">${esc(l)}</div>${bs.map(row).join("")}`).join("") || `<p class="pickempty">No boulders match.</p>`}
       ${q && !exact ? `<button type="button" class="pickrow new" data-act="pick" data-ctx="${ctx}" data-v="new"><span class="boulder-ico empty"></span><span>New boulder: <b>${esc(q)}</b></span></button>` : ""}</div>`;
   }
@@ -1630,6 +1723,42 @@ function placeSheet() {
       <div class="foot"><button class="btn ghost" data-act="placeskip" data-id="${p.id}">Skip for now</button><button class="btn" data-act="closesheet">Done</button></div>`
     : `<h2>All placed</h2><p style="margin:0;color:var(--muted)">Every pebble you didn't skip is on a boulder now.</p><button class="btn primary" style="justify-content:center" data-act="closesheet">Done</button>`}
   </div></div>`;
+}
+
+/* ---------------- Shape tools: run a whole group of pebbles through one quick step ---------------- */
+const MINS = [2, 5, 10, 15, 25, 45];
+// the groups you can run a tool on, with how many open pebbles each holds
+function toolScopes() {
+  const open = S.pebbles.filter((p) => !p.done && !p.hidden), out = [["all", "All pebbles", open]];
+  WHEN.forEach((w) => { const l = open.filter((p) => pw(p) === w); if (l.length) out.push(["w:" + w, whenLabel[w], l]); });
+  S.mountains.filter((m) => !m.done).sort((a, b) => alpha(a.name, b.name)).forEach((m) => { const l = open.filter((p) => p.b && B(p.b) && B(p.b).m === m.id); if (l.length) out.push(["m:" + m.id, m.name, l]); });
+  const loose = open.filter((p) => !p.b); if (loose.length) out.push(["loose", "On their own", loose]);
+  return out;
+}
+function timeSheet(msg) {
+  sheet = { tool: true }; const t = S.tool;
+  const scopes = toolScopes(), cur = scopes.find(([k]) => k === t.scope) || scopes[0];
+  let body;
+  if (!cur) body = `<p style="margin:0;color:var(--muted)">No open pebbles to time right now.</p><button class="btn primary" style="justify-content:center" data-act="closesheet">Done</button>`;
+  else if (t.step === "one") {
+    const p = P(t.list[t.i]);
+    if (!p) body = `<h2>All timed</h2><p style="margin:0;color:var(--muted)">${t.set} pebble${t.set === 1 ? "" : "s"} got a new length.</p><button class="btn primary" style="justify-content:center" data-act="closesheet">Done</button>`;
+    else { const b = p.b && B(p.b);
+      body = `<span class="eyebrow">Time it · ${t.i + 1} of ${t.list.length}</span>
+        <h2 style="font-size:24px;line-height:1.2">${esc(p.text)}</h2>${b ? `<p style="margin:-6px 0 0;color:var(--muted);font-size:14px">${esc(b.name)}</p>` : ""}
+        <p style="margin:0;font-weight:600">About how long?</p>
+        <div class="chips">${MINS.map((m) => `<button class="chip ${(p.mins || 10) === m ? "on" : ""}" data-act="toolmin" data-v="${m}">${m} min</button>`).join("")}</div>
+        <div class="foot"><button class="btn ghost" data-act="toolback" ${t.i ? "" : "disabled"}>Back</button><button class="btn ghost" data-act="toolskip">Skip</button><button class="btn" data-act="closesheet">Done</button></div>`; }
+  } else {
+    const n = cur[2].length;
+    body = `<p style="margin:0;color:var(--muted)">Give pebbles a length, so timed runs know how long things take.</p>
+      <div><label>Which pebbles?</label><div class="chips">${scopes.map(([k, l, list]) => `<button class="chip small ${k === cur[0] ? "on" : ""}" data-act="toolscope" data-v="${k}">${esc(l)} · ${list.length}</button>`).join("")}</div></div>
+      <div><label>Set all ${n} to</label><div class="chips">${MINS.map((m) => `<button class="chip" data-act="toolall" data-v="${m}">${m} min</button>`).join("")}</div></div>
+      <button class="btn primary" style="justify-content:center" data-act="toolone">Or go one by one (${n})</button>
+      ${msg ? `<p style="margin:0;font-weight:600">${msg}</p>` : ""}
+      <button class="btn ghost" style="align-self:center" data-act="closesheet">Close</button>`;
+  }
+  $("#sheet").innerHTML = `<div class="sheet-bg" data-act="closesheet"><div class="sheet" role="dialog" aria-label="Time it"><span class="grab"></span>${t.step === "one" ? "" : `<h2>Time it</h2>`}${body}</div></div>`;
 }
 
 /* ---------------- settings ---------------- */
@@ -1700,6 +1829,7 @@ function settingsSheet(still) {
     </div>
     <button class="btn" style="justify-content:center" data-act="datasheet">Move my data (copy out or bring in)</button>
     <button class="btn" style="justify-content:center" data-act="bflynow">Send a ${isNight() ? "firefly" : "butterfly"} to the Do screen</button>
+    <button class="btn" style="justify-content:center" data-act="tourstart">Take the hands-on tutorial</button>
     <button class="btn" style="justify-content:center" data-act="resettips">Show the welcome guide and all hints again</button>
     <button class="btn primary" style="justify-content:center" data-act="closesheet">Done</button></div></div>`;
   if (keep) $("#sheet .sheet").scrollTop = keep;
@@ -1709,6 +1839,153 @@ function settingsSheet(still) {
    One list of tips per screen. Each tip points at a control by its selector, so a tip quietly
    disappears if that control isn't on screen. Keep this list in step whenever a feature changes.
    kinds: point (arrow to it) · tap (tap mark) · swipe (arrow across, dir -1 left / 1 right) · hold */
+/* ---------------- hands-on tutorial: a card that walks the real app, highlighting what it's talking about ---------------- */
+const TWHEN = [["today", "Today"], ["tomorrow", "Tomorrow"], ["week", "This week"]], TMINS = [2, 5, 10, 15, 25];
+const tName = (k) => esc(k === "m" ? M(S.tour.m)?.name || "your mountain" : B(S.tour.b)?.name || "your boulder");
+const tDone = () => S.pebbles.filter((x) => x.done).length;
+const atShape = (v) => () => { S.tab = "shape"; S.mountain = null; S.shapeView = v; };
+const atMtn = () => { S.tab = "shape"; S.mountain = S.tour.m; S.shapeView = "mountains"; };
+const atDo = (mode) => () => { S.tab = "do"; S.mountain = null; S.doMode = mode; S.detail = false; S.cairnOpen = false; };
+const TOUR = [
+  { part: "Welcome", title: "Let's climb together", text: "I'll show you around Pebbles. Along the way you'll make your first mountain, boulder and pebble, then try what you can do with them. You can end the tutorial any time.", go: atShape("mountains"), next: "Let's go" },
+  { part: "Your first climb", title: "What's your mountain?", text: "A mountain is a big goal you're working toward over weeks or months. You don't do a mountain. You climb it.",
+    ask: () => "What's something big you'd love to make progress on?", input: "m", ph: "e.g. Get the house in order", go: atShape("mountains") },
+  { part: "Your first climb", title: "There it is", text: () => `“${tName("m")}” lives in Shape now. Green rises up the mountain as you finish its pebbles.`, need: "m", sel: () => `.mcard[data-id="${S.tour.m}"]`, go: atShape("mountains") },
+  { part: "Your first climb", title: "Now a boulder", text: "Boulders are the big pieces on the way up. They feel heavy because they're too big to lift in one go. That's usually where we get stuck.",
+    ask: () => `What's one big piece of “${tName("m")}” that's been sitting on your list?`, need: "m", input: "b", ph: "e.g. Clear out the garage", go: atMtn },
+  { part: "Your first climb", title: "On the trail", text: "Open a mountain to see its boulders sitting on the trail. When you reach the top, you'll plant your flag here.", need: "m", sel: ".hero-m", go: atMtn },
+  { part: "Your first climb", title: "And your first pebble", text: "A pebble is a step so small you could start it right now and finish it in one sitting. It follows its boulder's timing, so all you need is a rough time.",
+    ask: () => `What's the tiniest first step for “${tName("b")}”? Something you could start in the next ten minutes.`, need: "b", input: "p", ph: "e.g. Fill one bag to donate", go: atMtn },
+  { part: "Your first climb", title: "Boulders hold their pebbles", text: "Add another? Tap “Add a pebble” under your boulder and type the next small step. Add as many as you like.", need: "b", sel: () => `.bcard[data-drag="b:${S.tour.b}"]`, go: atMtn,
+    wait: (b) => pebblesOf(S.tour.b).length > b.bp, did: "Nice. That boulder is getting lighter. Add more any time." },
+  { part: "Dump", title: "Empty your pockets", text: "Type anything on your mind and hit enter. Don't sort it yet. Watch it land in the pile.", sel: ".dumpbox", keep: ".pile", at: "above", go: () => { S.tab = "dump"; S.mountain = null; },
+    wait: (b) => S.dumps.length > b.d, did: "It's in the pile. Add more any time." },
+  { part: "Dump", need: "pile", title: "Shape the pile", text: "Now sort it. Tap “Shape the pile” and I'll walk you through it, one stone at a time.", sel: '.app [data-act="tidy"]', keep: ".pile", at: "above",
+    wait: () => S.tour.tidied, did: "The pile is sorted. Nice work.", go: () => { S.tab = "dump"; S.mountain = null; } },
+  { part: "Shape", title: "Three ways to look", text: "Shape is where you organize. Switch between your mountains, boulders and pebbles here.", sel: ".app .seg", go: atShape("boulders") },
+  { part: "Shape", title: "Open a boulder", text: "Tap a boulder's name to show or hide its pebbles. Tap the stone beside it to check off the whole boulder.", need: "b", sel: () => `.bcard[data-selid="${S.tour.b}"]`, go: atShape("boulders") },
+  { part: "Shape", title: "Find and focus", text: "Search everything with the magnifier. The filter shows just one mountain when you want to focus.", sel: "#top .round.searchbtn, #top .round.filt", go: atShape("boulders") },
+  { part: "Shape", title: "Tap, hold, drag", text: "Tap a pebble to change it. Press and hold to drag it somewhere new. Hold and let go to pick several and change them together.", need: "p", sel: () => `.prow[data-selid="${S.tour.p}"]`, go: atShape("pebbles") },
+  { part: "Do", title: "One pebble at a time", text: "Do shows just the next pebble. Look at the pebble, not the mountain.", sel: "#nextCard", at: "top", go: atDo("one") },
+  { part: "Do", title: "Mark it done", text: "When you finish a pebble, tap it to mark it done. Try it now: tap the pebble below. You can undo it in the next step.", sel: "#nextCard", keep: "#cairnFab", at: "top", go: atDo("one"),
+    wait: (b) => tDone() > b.n, did: "Done! Next, see where finished pebbles go." },
+  { part: "Do", title: "Your cairn", text: "Every pebble you finish today stacks up here. Tap the cairn to see the list. Marked one done by mistake? Tap its check mark in the list to bring it back.", sel: "#cairnFab", keep: "#cairnPanel", at: "top", go: atDo("one") },
+  { part: "Do", need: "open", title: "Not now?", text: "Swipe the pebble right to skip it for now. Swipe left to bring back the one before.", sel: "#nextCard", at: "top", go: atDo("one") },
+  { part: "Do", title: "See more", text: "The eye shows details, like which boulder a pebble belongs to and how long it takes.", sel: "#top .round.eyetop", go: atDo("one") },
+  { part: "Do", title: "Timed run", text: "Want momentum? A timed run puts a timer on each pebble and rolls you from one to the next. Choose which pebbles, then start.", sel: ".app .seg", go: atDo("run") },
+  { part: "Do", title: "Filters", text: "Choose what shows up here: one mountain, or just today and tomorrow.", sel: "#top .round.filt", go: atDo("one") },
+  { part: "All set", title: "Make it yours", text: "Settings has themes, fonts, the time's-up sound, and a way to move your data to another device.", sel: ".gear", go: atDo("one") },
+  { part: "All set", title: "Help is always here", text: "Tap the question mark on any screen for tips about what's on it. You can take this tutorial again from Settings.", sel: '#top [data-act="coach"]', go: atDo("one") },
+  { part: "All set", title: "You're climbing", text: () => `You've got a mountain, a boulder and ${pebblesOf(S.tour.b).length > 1 ? "some pebbles" : "a pebble"}. Dump what's on your mind, shape it into pebbles, then do one at a time.`, go: atDo("one"), next: "Finish" },
+];
+function tourStart() {
+  S.guide = false; LS.set("pebbles-guided", true); closeCoach(); if (sheet) closeSheet(); S.tidy = null; S.sel = null;
+  S.tour = { i: 0, base: {}, tmp: { when: "today", bwhen: "week", mins: 10, text: "" } }; tourGo(0);
+}
+function tourEnd(finished) {
+  S.tour = null; $("#tour").innerHTML = ""; render();
+  toast(finished ? `<span><b>Tutorial done</b>Tap ? on any screen for tips.</span>` : `<span><b>Tutorial closed</b>Take it again any time from Settings.</span>`);
+}
+function tourGo(i) {
+  const T = S.tour; let st = TOUR[i];
+  // steps that need something you skipped making get skipped too
+  const has = (k) => k === "pile" ? S.dumps.length || S.tour.tidied : k === "open" ? S.pebbles.some((p) => !p.done) : k === "m" ? M(T.m) : k === "b" ? B(T.b) : P(T.p), dir = i >= T.i ? 1 : -1;
+  while (st && st.need && !has(st.need)) { i += dir; st = TOUR[i]; }
+  if (!st) { if (i >= TOUR.length) return tourEnd(true); i = 0; st = TOUR[0]; }
+  T.i = i; T.tmp.text = st.input === "m" ? M(T.m)?.name || "" : st.input === "b" ? B(T.b)?.name || "" : st.input === "p" ? P(T.p)?.text || "" : ""; T.scroll = T.focus = true;
+  if (!T.base[i]) T.base[i] = { d: S.dumps.length, n: tDone(), bp: T.b ? pebblesOf(T.b).length : 0 };
+  if (sheet) closeSheet(); S.tidy = null; S.sel = null; S.newP = null; S.openP = null; S.doFilt = false; S.searchOpen = false;
+  st.go && st.go(); if (T.b) S.openB[T.b] = true;
+  window.scrollTo(0, 0); render();
+}
+function tourTarget(keep) { const st = S.tour && TOUR[S.tour.i]; if (!st || !st.sel) return []; const s = (typeof st.sel === "function" ? st.sel() : st.sel) + (keep && st.keep ? ", " + st.keep : ""); try { return [...document.querySelectorAll(s)].filter((e) => e.getClientRects().length && e.getBoundingClientRect().height > 0); } catch (e) { return []; } }
+const TIDYTIPS = {
+  size: "How big is it? Pick the size that fits. Don't need it after all? Scroll down to toss it.",
+  home: "Which mountain is this boulder part of? Tap one, or leave it loose for now.",
+  helps: "Which boulder does this pebble help with? Tap one, or keep it on its own.",
+  break: "Break it down. Type the very first tiny step and tap +. Add as many as you like, then tap Next.",
+  when: "When would you like to do it? Pick a time.",
+  bwhen: "When do you want this boulder done? Its pebbles will follow this timing, so you only set it once.",
+  mins: "About how long will it take? A rough guess is fine. It helps plan timed runs.",
+  check: "Every pebble on this boulder is done. Is the whole boulder finished, or is there more to do?",
+  end: "All sorted! Tap Done to finish up.",
+};
+function tourDraw() {
+  const root = $("#tour"); if (!root) return;
+  if (!S.tour) { root.innerHTML = ""; return; }
+  const T0 = S.tour;
+  if (S.tidy) { // sorting the pile: a small guide at the bottom, step by step
+    T0.inTidy = true; const tip = TIDYTIPS[S.tidy.step];
+    root.innerHTML = tip ? `<div class="tourcard compact intidy" role="status"><div class="ttop"><span class="tpart">Tutorial · Shape the pile</span><span class="tbar" aria-hidden="true"><i style="width:${Math.round((T0.i + 1) / TOUR.length * 100)}%"></i></span><button class="mini-link" data-act="tourresume">Leave</button></div><p>${tip}</p></div>` : "";
+    tourPlace(); return;
+  }
+  if (T0.inTidy) { T0.inTidy = false; T0.tidied = true; setTimeout(() => S.tour && tourGo(S.tour.i)); }
+  const T = S.tour, st = TOUR[T.i], val = (f) => typeof f === "function" ? f() : f;
+  const keep = $("#tourin"), had = keep && document.activeElement === keep; if (keep) T.tmp.text = keep.value;
+  const ok = st.wait ? st.wait(T.base[T.i]) : true, last = T.i === TOUR.length - 1;
+  const n = TOUR.length, pct = Math.round((T.i + 1) / n * 100);
+  const chips = (list, k, cur, lab) => `<div class="tchips" role="group" aria-label="${lab}">${list.map(([v, l]) => `<button type="button" class="chip ${cur === v ? "on" : ""}" data-act="tourpick" data-k="${k}" data-v="${v}">${l}</button>`).join("")}</div>`;
+  const ask = st.input ? `<form class="tform" data-form="tour"><p class="task">${val(st.ask)}</p>
+      <span class="clrwrap"><input class="txtin" id="tourin" value="${esc(T.tmp.text)}" placeholder="${st.ph}" autocomplete="off" aria-label="${esc(val(st.ask))}"><button type="button" class="clr" data-act="clrin" aria-label="Clear the text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg></button></span>
+      ${st.ex ? `<div class="tchips">${st.ex.map((x) => `<button type="button" class="chip" data-act="tourex" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>` : ""}
+      ${st.input === "b" ? `<p class="task">When do you want it done?</p>${chips(WHEN.map((w) => [w, whenLabel[w]]), "bwhen", T.tmp.bwhen, "When")}` : ""}
+      ${st.input === "p" ? `<p class="task">About how long will it take?</p>${chips(TMINS.map((m) => [String(m), m + " min"]), "mins", String(T.tmp.mins), "How long")}` : ""}
+    </form>` : "";
+  const nextLbl = st.input ? (st.input === "m" ? "Make my mountain" : st.input === "b" ? "Add my boulder" : "Add my pebble") : st.wait && !ok ? "Skip this" : st.next || "Next";
+  root.innerHTML = `<div class="tourcard${st.at ? " compact" : ""}" role="dialog" aria-label="Tutorial: ${esc(st.title)}">
+    <div class="ttop"><span class="tpart">${st.part}</span><span class="tbar" aria-hidden="true"><i style="width:${pct}%"></i></span><button class="mini-link" data-act="tourend">End</button></div>
+    <h3>${esc(st.title)}</h3>${st.wait && ok ? "" : `<p>${val(st.text)}</p>`}${ask}
+    ${st.wait && ok ? `<p class="tok">${I.check}${st.did}</p>` : ""}
+    <div class="tfoot">${T.i ? `<button class="btn ghost" data-act="tourback">Back</button>` : "<span></span>"}<button class="btn ${st.wait && !ok ? "" : "primary"}" data-act="tournext">${nextLbl}</button></div></div>
+    <div class="tdim" aria-hidden="true"></div><div class="tourrings"></div>
+    <button class="tourresume" data-act="tourresume" hidden>${I.back}Back to the tutorial</button>`;
+  tourPlace();
+  const r = $("#tourin");
+  if (r && (had || (T.focus && !matchMedia("(hover:none)").matches))) { r.focus({ preventScroll: true }); r.setSelectionRange(r.value.length, r.value.length); }
+  T.focus = false;
+}
+function tourPlace() {
+  const root = $("#tour"), card = root && root.querySelector(".tourcard"); if (!card) return;
+  if (card.classList.contains("intidy")) {
+    card.hidden = !!(sheet || coachOpen); const ch = card.offsetHeight, ov = $("#overlay .ov-in");
+    if (ov) ov.style.paddingBottom = ch + 34 + "px";
+    card.style.top = Math.round(innerHeight - ch - 12) + "px"; return;
+  }
+  const hide = !!(sheet || coachOpen || S.tidy || S.guide || $(".summitov")); card.hidden = hide;
+  const rb = root.querySelector(".tourresume"); if (rb) rb.hidden = !hide; // you wandered into something: a way back, while you look around
+  const els = hide ? [] : tourTarget(), rings = root.querySelector(".tourrings");
+  if (S.tour.scroll && !hide) {
+    S.tour.scroll = false; const e = els[0];
+    if (e && getComputedStyle(e).position !== "fixed" && !e.closest(".tabs,#top,.cairnfab")) { const r = e.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight * 0.55) window.scrollBy(0, r.top - Math.max(70, innerHeight * 0.18)); }
+  }
+  // fade the whole app, except one clear window around whatever this step is about
+  const W = innerWidth, H = innerHeight, ch = card.offsetHeight, rs = (hide ? [] : tourTarget(true)).map((e) => e.getBoundingClientRect()), P = 8, st = TOUR[S.tour.i];
+  const hole = rs.length ? { l: Math.max(0, Math.min(...rs.map((r) => r.left)) - P), t: Math.max(0, Math.min(...rs.map((r) => r.top)) - P), r: Math.min(W, Math.max(...rs.map((r) => r.right)) + P), b: Math.min(H, Math.max(...rs.map((r) => r.bottom)) + P) } : null;
+  const px = (l, t, w, h) => `<i style="left:${l}px;top:${t}px;width:${Math.max(0, w)}px;height:${Math.max(0, h)}px"></i>`;
+  root.querySelector(".tdim").innerHTML = hide ? "" : !hole ? px(0, 0, W, H) : px(0, 0, W, hole.t) + px(0, hole.b, W, H - hole.b) + px(0, hole.t, hole.l, hole.b - hole.t) + px(hole.r, hole.t, W - hole.r, hole.b - hole.t);
+  rings.innerHTML = hole && !hide ? `<i style="left:${hole.l}px;top:${hole.t}px;width:${hole.r - hole.l}px;height:${hole.b - hole.t}px"></i>` : "";
+  // the card sits in the middle, or in the middle of the biggest open space beside the clear window
+  const top0 = 10 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--sat")) || 0), bot0 = H - 10;
+  let y;
+  if (!hole) y = (H - ch) / 2;
+  else if (st.at === "above") y = hole.t - ch - 10;
+  else if (st.at === "top") y = top0;
+  else { const above = hole.t - top0, below = bot0 - hole.b; y = below >= above ? hole.b + Math.max(12, (below - ch) / 2) : hole.t - ch - Math.max(12, (above - ch) / 2); }
+  card.style.top = Math.round(Math.max(top0, Math.min(y, bot0 - ch))) + "px";
+}
+let tourRAF = 0;
+const tourNudge = () => { if (S.tour && !tourRAF) tourRAF = requestAnimationFrame(() => { tourRAF = 0; tourPlace(); }); };
+addEventListener("scroll", tourNudge, { passive: true }); addEventListener("resize", tourNudge);
+["#sheet", "#overlay", "#coach"].forEach((s) => { const el = document.querySelector(s); if (el) new MutationObserver(tourNudge).observe(el, { childList: true }); });
+function tourMake() {
+  const T = S.tour, st = TOUR[T.i], v = ($("#tourin")?.value || "").trim();
+  if (!v) { $("#tourin")?.focus(); return; }
+  if (st.input === "m") { const m = M(T.m); if (m) m.name = cap(v); else { T.m = uid(); S.mountains.push({ id: T.m, name: cap(v), v: pickMtnV() }); } }
+  if (st.input === "b") { const b = B(T.b); if (b) { b.name = cap(v); b.m = T.m; b.when = T.tmp.bwhen; } else { T.b = uid(); S.boulders.push({ id: T.b, name: cap(v), m: T.m, when: T.tmp.bwhen }); } }
+  if (st.input === "p") { const p = P(T.p); const o = { text: cap(v), b: T.b, when: B(T.b)?.when || "today", mins: T.tmp.mins }; if (p) Object.assign(p, o); else { const np = newPebble(o); T.p = np.id; S.pebbles.push(np); } }
+  tourGo(T.i + 1);
+}
+
 const TIPS = {
   one: [
     // the three gestures are drawn on the pebble itself and placed first, so they always fit
@@ -1757,22 +2034,24 @@ const TIPS = {
   "shape-boulders": [
     { sel: ".seg", text: "Switch views", side: "below", spot: 1 },
     { sel: ".round.searchbtn", text: "search", side: "below", spot: 1 },
+    { sel: ".toolbtn", text: "Run a whole group through a tool", side: "below", spot: 1 },
     { sel: ".tidy.place", text: "Give loose pebbles a boulder, one at a time", side: "below", spot: 1 },
     { sel: ".round.filt", text: "filter by mountain", side: "left", spot: 1 },
     { sel: '[data-act="selstart"]', text: "Change lots at once", side: "below", spot: 1 },
     { sel: ".bcard[data-selid] .bcheck", text: "Tap the stone when it's done", side: "right", spot: 1 },
-    { sel: ".bcard[data-selid] .name", text: "Tap a boulder to see its pebbles", side: "below", spot: 1 },
+    { sel: ".bcard[data-selid] .name", text: "Tap a boulder to see its pebbles, or add some", side: "below", spot: 1 },
     { sel: ".bedit", text: "Edit it, or move it onto a mountain", side: "left", spot: 1 },
   ],
   "shape-pebbles": [
     { sel: ".seg", text: "Switch views", side: "below", spot: 1 },
     { sel: ".round.searchbtn", text: "search", side: "below", spot: 1 },
+    { sel: ".toolbtn", text: "Run a whole group through a tool", side: "below", spot: 1 },
     { sel: ".tidy.place", text: "Give loose pebbles a boulder, one at a time", side: "below", spot: 1 },
     { sel: ".round.filt", text: "filter by mountain", side: "left", spot: 1 },
     { sel: '[data-act="selstart"]', text: "Change lots at once", side: "below", spot: 1 },
     { sel: ".prow[data-selid] .stone", text: "Tap the stone when it's done", side: "right", spot: 1 },
     { sel: ".prow[data-selid] .txt", text: "Tap a pebble to open and edit it", side: "below", spot: 1 },
-    { sel: ".prow[data-selid]", text: "Or hold a row to start selecting", side: "below", spot: 1 },
+    { sel: ".prow[data-selid]", text: "Hold and drag to move it. Hold and let go to select", side: "below", spot: 1 },
   ],
   select: [
     { sel: ".ghead.all", text: "Select everything at once", side: "below", spot: 1 },
@@ -1800,7 +2079,7 @@ function drawCoach() {
   document.body.style.overflow = "hidden";
   const root = $("#coach");
   root.innerHTML = `<div class="coach" role="dialog" aria-modal="true" aria-label="Tips for this screen" data-act="coachclose"><svg aria-hidden="true"></svg>
-    <div class="coach-foot"><button class="mini-link" data-act="coachguide">How Pebbles works</button><button class="btn primary" data-act="coachclose">Got it</button></div></div>`;
+    <div class="coach-foot"><span style="display:flex;gap:14px;flex-wrap:wrap"><button class="mini-link" data-act="coachguide">How Pebbles works</button><button class="mini-link" data-act="coachtour">Tutorial</button></span><button class="btn primary" data-act="coachclose">Got it</button></div></div>`;
   const ov = root.firstElementChild, svg = ov.querySelector("svg");
   // measure the overlay itself (on iPhone the window size and the fixed layer can differ), and draw 1:1 so arrows line up with the labels
   const W = ov.clientWidth || innerWidth, H = ov.clientHeight || innerHeight, FOOT = ov.querySelector(".coach-foot").offsetHeight || 76;
@@ -2051,7 +2330,7 @@ function bflyPath(x0, y0, x1, y1, wob) {
 const bflyFace = (el, toRight) => { const f = el.querySelector(".face"); if (f) f.style.transform = toRight ? "scaleX(-1)" : ""; };
 function bflyVisit() {
   const card = $("#nextCard");
-  if (reduced() || bfly || document.visibilityState !== "visible" || S.tab !== "do" || !card || coachOpen || sheet || S.guide) { bflySchedule(20000); return; }
+  if (reduced() || bfly || document.visibilityState !== "visible" || S.tab !== "do" || !card || coachOpen || sheet || S.guide || S.tour) { bflySchedule(20000); return; }
   const r = card.getBoundingClientRect(); if (r.top < 40 || r.bottom > innerHeight) { bflySchedule(20000); return; }
   const night = isNight(), c = BFLY[bflyN++ % 3];
   const el = document.createElement("div"); el.className = night ? "bfly ffly flying" : "bfly flying";
@@ -2111,24 +2390,81 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.dataset && e.target.dataset.pickq) { e.preventDefault(); document.querySelector(`[data-act="pick"][data-ctx="${e.target.dataset.pickq}"]:is(.pickrow)`)?.click(); } });
 
-/* hold a row in Shape to start selecting */
-let lpT = null, lpFired = false, lpXY = null;
+/* press and hold any list item, then move to drag it somewhere else; hold and let go (in Shape) to start selecting */
+let lpFired = false, dr = null;
+const dragKinds = { p: () => S.pebbles, b: () => S.boulders, m: () => S.mountains };
+const sameList = (a, b) => a === b || (a.includes(":") && a.split(":")[0] === b.split(":")[0]);
+function swallowClick() { lpFired = true; setTimeout(() => { lpFired = false; }, 450); }
+document.addEventListener("pointerdown", () => { lpFired = false; }, true); // a fresh touch is never the tail of a drag
 document.addEventListener("pointerdown", (e) => {
-  const el = e.target.closest("[data-selid]"); if (!el || S.sel || S.tab !== "shape") return;
-  lpFired = false; lpXY = [e.clientX, e.clientY]; clearTimeout(lpT);
-  lpT = setTimeout(() => { lpFired = true; startSel(el.dataset.selkind, el.dataset.selid); try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} render(); }, 500);
+  if ((e.button || 0) > 0 || S.sel || sheet || coachOpen || S.tidy) return;
+  const el = e.target.closest("[data-drag]"); if (!el) return;
+  if (e.target.closest("input, select, textarea, .pedit, .chip, .stone, .bcheck, .bedit, [data-act=deldump]")) return;
+  const [kind, id] = el.dataset.drag.split(":");
+  dr = { el, kind, id, dg: el.dataset.dg || "", x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY, armed: false, on: false };
+  dr.t = setTimeout(() => { if (!dr) return; dr.armed = true; el.classList.add("lifted"); try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} }, 450);
 });
-document.addEventListener("pointermove", (e) => { if (lpT && lpXY && Math.hypot(e.clientX - lpXY[0], e.clientY - lpXY[1]) > 10) { clearTimeout(lpT); lpT = null; } });
-["pointerup", "pointercancel"].forEach((t) => document.addEventListener(t, () => { clearTimeout(lpT); lpT = null; }));
+document.addEventListener("pointermove", (e) => {
+  if (!dr) return; dr.x = e.clientX; dr.y = e.clientY;
+  const moved = Math.hypot(e.clientX - dr.x0, e.clientY - dr.y0);
+  if (!dr.armed) { if (moved > 10) { clearTimeout(dr.t); dr = null; } return; } // moving early means scrolling
+  if (!dr.on && moved > 6) startDrag();
+  if (dr.on) moveDrag();
+});
+document.addEventListener("touchmove", (e) => { if (dr && dr.armed) e.preventDefault(); }, { passive: false }); // no scrolling while you carry something
+["pointerup", "pointercancel"].forEach((t) => document.addEventListener(t, () => {
+  if (!dr) return; clearTimeout(dr.t); const d = dr; dr = null;
+  if (d.on) { endDrag(d, t === "pointerup"); swallowClick(); return; }
+  if (d.armed) { d.el.classList.remove("lifted"); swallowClick(); if (t === "pointerup" && S.tab === "shape" && d.el.dataset.selid) { startSel(d.el.dataset.selkind, d.el.dataset.selid); render(); } }
+}));
+function startDrag() {
+  const d = dr, r = d.el.getBoundingClientRect(); d.on = true; d.r = r; d.ox = d.x - r.left; d.oy = d.y - r.top;
+  const g = d.el.cloneNode(true); g.classList.remove("lifted"); g.classList.add("dragghost"); g.removeAttribute("data-drag");
+  Object.assign(g.style, { left: r.left + "px", top: r.top + "px", width: r.width + "px" }); document.body.appendChild(g); d.ghost = g;
+  d.el.classList.remove("lifted"); d.el.classList.add("dragsrc");
+  d.scr = setInterval(() => { if (d.y < 70) window.scrollBy(0, -10); else if (d.y > innerHeight - 105) window.scrollBy(0, 10); else return; moveDrag(); }, 16);
+}
+function moveDrag() {
+  const d = dr || {}; if (!d.ghost) return;
+  d.ghost.style.transform = `translate(${d.x - d.ox - d.r.left}px, ${d.y - d.oy - d.r.top}px) rotate(1.5deg)`;
+  const hitEl = document.elementFromPoint(d.x, d.y), t = hitEl && hitEl.closest(`[data-drag^="${d.kind}:"]`);
+  if (d.tgt && (d.tgt !== t || !t)) d.tgt.classList.remove("drop-before", "drop-after");
+  d.tgt = null;
+  if (!t || t === d.el || !sameList(d.dg, t.dataset.dg || "")) return;
+  const tr = t.getBoundingClientRect(); d.after = d.y > tr.top + tr.height / 2; d.tgt = t;
+  t.classList.toggle("drop-after", d.after); t.classList.toggle("drop-before", !d.after);
+}
+function endDrag(d, drop) {
+  clearInterval(d.scr); d.ghost && d.ghost.remove(); d.el.classList.remove("dragsrc");
+  if (d.tgt) d.tgt.classList.remove("drop-before", "drop-after");
+  if (drop && d.tgt) moveItem(d.kind, d.id, d.tgt.dataset.drag.split(":")[1], d.after, d.tgt.dataset.dg || "");
+  render();
+}
+// put the item next to the one you dropped it on; dropping into another group moves it there too
+function moveItem(kind, id, tid, after, tdg) {
+  const arr = dragKinds[kind](), i = arr.findIndex((x) => x.id === id); if (i < 0) return;
+  const [it] = arr.splice(i, 1), j = arr.findIndex((x) => x.id === tid);
+  if (j < 0) { arr.splice(i, 0, it); return; }
+  arr.splice(after ? j + 1 : j, 0, it);
+  const t = arr.find((x) => x.id === tid), [g, v] = tdg.split(":");
+  if (kind === "p") { if (g === "w" && !it.b) it.when = v; if (g === "b") { it.b = v || null; if (it.b) unhide(it); } if (tdg === "do") it.skip = t.skip || 0; }
+  if (kind === "b" && g === "m") it.m = v || null;
+  stamp(); LS.set(CACHE, dataOf()); scheduleCloud(); // order alone isn't a content change, so save it directly
+}
 document.addEventListener("contextmenu", (e) => { if (e.target.closest("[data-selid]")) e.preventDefault(); });
 document.addEventListener("click", (e) => { if (lpFired) { lpFired = false; e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener("click", (e) => {
   const el = e.target.closest("[data-act]"); if (!el) return;
   const a = el.dataset.act, d = el.dataset;
   if (a === "closesheet" && el.classList.contains("sheet-bg") && e.target !== el) return;
-  if (S.tidy && ["size", "home", "helps", "breakdone", "when", "skipcard", "tossdump", "chkyes", "chkno"].includes(a)) tidyPush();
+  if (S.tidy && ["size", "home", "helps", "breakdone", "when", "bwhen", "tmins", "skipcard", "tossdump", "chkyes", "chkno"].includes(a)) tidyPush();
+  if (["pwhen", "pmins", "npwhen", "npmins", "swhen", "smins"].includes(a)) S.wtOpen = null;
   switch (a) {
     case "tidyback": tidyBack(); break;
+    case "clrin": { const i = el.closest(".clrwrap")?.querySelector("input"); if (i) { i.value = ""; i.focus(); i.dispatchEvent(new Event("input", { bubbles: true })); const f = document.activeElement; if (f && f.tagName === "INPUT") f.focus(); } return; }
+    case "wtopen": S.wtOpen = S.wtOpen === d.k ? null : d.k;
+      if (d.k.startsWith("sheet|")) { keepSheetFields(); sheet.noFocus = true; renderSheet(); return; }
+      if (d.k.startsWith("np|") && S.newP) S.newP.text = $("#npin")?.value || ""; break;
     case "shapeview": S.shapeView = d.v; S.sel = null; LS.set("pebbles-shapeview", d.v); break;
     case "selstart": startSel(S.shapeView === "boulders" ? "boulders" : "pebbles"); break;
     case "selcancel": S.sel = null; break;
@@ -2155,6 +2491,13 @@ document.addEventListener("click", (e) => {
     case "gprev": S.gstep--; break;
     case "closeguide": S.guide = false; if (!LS.get("pebbles-guided", false)) { LS.set("pebbles-guided", true); render(); openCoach(); return; } break;
     case "coach": openCoach(); return;
+    case "tourstart": tourStart(); return;
+    case "tournext": if (TOUR[S.tour.i].input) tourMake(); else tourGo(S.tour.i + 1); return;
+    case "tourback": tourGo(S.tour.i - 1); return;
+    case "tourend": tourEnd(false); return;
+    case "tourresume": S.tour.inTidy = false; if (sheet) closeSheet(); if (coachOpen) closeCoach(); S.tidy = null; S.guide = false; $(".summitov")?.remove(); tourGo(S.tour.i); return;
+    case "tourex": { const r = $("#tourin"); if (r) { r.value = d.v; r.focus({ preventScroll: true }); } return; }
+    case "tourpick": S.tour.tmp[d.k] = d.k === "mins" ? +d.v : d.v; tourDraw(); return;
     case "onewhen": { const w = S.prefs.oneWhen || []; S.prefs.oneWhen = w.includes(d.v) ? w.filter((x) => x !== d.v) : [...w, d.v]; break; }
     case "dofilt": S.doFilt = !S.doFilt; LS.set("pebbles-dofilt", S.doFilt); break;
     case "cairnfab": S.cairnOpen = !S.cairnOpen; LS.set("pebbles-cairnopen", S.cairnOpen); render(); if (S.cairnOpen) setTimeout(() => $("#cairnPanel")?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" }), 30); else window.scrollTo({ top: 0, behavior: reduced() ? "auto" : "smooth" }); return;
@@ -2170,6 +2513,14 @@ document.addEventListener("click", (e) => {
     case "setsound": primeAudio(); S.prefs.sound = d.v; chimeFor = ""; buildChimeClip(); playSound(d.v); render(); settingsSheet(true); return;
     case "setpref": S.prefs[d.k] = el.checked; render(); settingsSheet(true); return;
     case "datasheet": dataSheet(); return;
+    case "tooltime": S.tool = { scope: (S.tool && S.tool.scope) || "all", step: "pick" }; timeSheet(); return;
+    case "toolscope": S.tool.scope = d.v; timeSheet(); return;
+    case "toolall": { const cur = toolScopes().find(([k]) => k === S.tool.scope) || toolScopes()[0]; const n = cur[2].length; cur[2].forEach((p) => { p.mins = +d.v; }); render(); timeSheet(`Done. ${n} pebble${n === 1 ? "" : "s"} set to ${d.v} min.`); return; }
+    case "toolone": { const cur = toolScopes().find(([k]) => k === S.tool.scope) || toolScopes()[0]; Object.assign(S.tool, { step: "one", list: cur[2].map((p) => p.id), i: 0, set: 0 }); timeSheet(); return; }
+    case "toolmin": { const p = P(S.tool.list[S.tool.i]); if (p) { if ((p.mins || 10) !== +d.v) S.tool.set++; p.mins = +d.v; } S.tool.i++; render(); timeSheet(); return; }
+    case "toolskip": S.tool.i++; timeSheet(); return;
+    case "toolback": S.tool.i = Math.max(0, S.tool.i - 1); timeSheet(); return;
+    case "placetipok": LS.set("pebbles-placetip", true); break;
     case "testchime": primeAudio(); setTimeout(chime, 600); return;
     case "datacopy": { LS.set("pebbles-backup-at", Date.now()); const t = exportText(), ta = $("#dataout"); const ok = () => toast("<span><b>Copied</b>Now paste it into Pebbles on the other side.</span>");
       const fallback = () => { try { ta.focus(); ta.select(); document.execCommand("copy"); ok(); } catch (e) { toast("<span>Select the text in the box and copy it.</span>"); } };
@@ -2180,6 +2531,7 @@ document.addEventListener("click", (e) => {
     case "resettips": S.prefs.hintsOn = true; S.hints = { do: true, dump: true, shape: true, brk: true }; closeSheet(); S.guide = true; S.gstep = 0; break;
     case "coachclose": closeCoach(); return;
     case "coachguide": closeCoach(); S.guide = true; S.gstep = 0; break;
+    case "coachtour": closeCoach(); tourStart(); return;
     case "hint": S.hints[d.k] = false; break;
     case "domode": { stopTimer(); S.picking = false; const r = S.run; if (d.v === "one" && r && !r.paused) { r.left = r.end - Date.now(); r.paused = true; } S.doMode = d.v; break; }
     case "togfocus": toggleFocus(d.v); S.mountain = null; if (sheet && sheet.focus) { render(); focusSheet(true); return; } break;
@@ -2212,12 +2564,14 @@ document.addEventListener("click", (e) => {
       if (cleared(b)) { delete b.cleared; (b.autoDone || []).forEach((id) => { const p = P(id); if (p) { p.done = false; delete p.doneAt; } }); delete b.autoDone; }
       else { const now = Date.now(), ids = []; pebblesOf(b.id).forEach((p) => { if (!p.done) { p.done = true; p.doneAt = now; ids.push(p.id); } }); b.autoDone = ids; b.cleared = true; }
       break; }
-    case "addinb": S.newP = { b: d.b, text: "", when: "today", mins: 10 }; S.openP = null; S.openB[d.b] = true; render(); setTimeout(() => $("#npin")?.focus(), 30); return;
+    case "addinb": S.newP = { b: d.b, text: "", mins: 10 }; S.openP = null; S.openB[d.b] = true; render(); setTimeout(() => $("#npin")?.focus(), 30); return;
     case "npwhen": S.newP.text = $("#npin")?.value || ""; S.newP.when = d.v; break;
     case "npmins": S.newP.text = $("#npin")?.value || ""; S.newP.mins = +d.v; break;
     case "npclose": S.newP = null; break;
+    case "npdone": { const t = ($("#npin")?.value || "").trim(); if (t) { const nb = B(S.newP.b); S.pebbles.push(newPebble({ text: cap(t), b: S.newP.b, when: nb?.when || "today", mins: S.newP.mins })); if (nb) delete nb.cleared; } S.newP = null; break; }
+    case "smore": sheet.more = true; $("#sheet form.sheet").requestSubmit(); return;
     case "npadd": { const t = ($("#npin")?.value || "").trim(); if (!t) { $("#npin")?.focus(); return; }
-      const nb = B(S.newP.b); S.pebbles.push(newPebble({ text: t, b: S.newP.b, when: S.newP.when, mins: S.newP.mins })); if (nb) delete nb.cleared;
+      const nb = B(S.newP.b); S.pebbles.push(newPebble({ text: cap(t), b: S.newP.b, when: nb?.when || "today", mins: S.newP.mins })); if (nb) delete nb.cleared;
       S.newP = { ...S.newP, text: "", added: true }; render(); setTimeout(() => $("#npin")?.focus(), 30); return; }
     case "clearq": S.q = ""; break;
     case "togsearch": if (S.searchOpen || S.q) { S.searchOpen = false; S.q = ""; render(); } else { S.searchOpen = true; render(); setTimeout(() => $("#shapeq")?.focus(), 30); } return;
@@ -2237,12 +2591,12 @@ document.addEventListener("click", (e) => {
     case "pmins": { const p = P(d.id); if (p) p.mins = +d.v; break; }
     case "pdel": { if (S.pdel !== d.id) { S.pdel = d.id; break; } S.pebbles = S.pebbles.filter((p) => p.id !== d.id); S.openP = null; S.pdel = null; break; }
     case "edit": { const p = P(d.id); openSheet({ id: p.id, kind: "pebble", text: p.text, b: p.b, when: p.when || "someday", mins: p.mins }); return; }
-    case "editb": { const b = B(d.id); openSheet({ id: b.id, kind: "boulder", text: b.name, m: b.m, cat: b.cat || "", noFocus: true }); return; }
+    case "editb": { const b = B(d.id); openSheet({ id: b.id, kind: "boulder", text: b.name, m: b.m, when: b.when || "someday", cat: b.cat || "", noFocus: true }); return; }
     case "summit": summit(d.id); return;
     case "unsummit": { const m = M(d.id); if (m) { m.done = false; m.doneAt = null; } break; }
     case "editm": { const m = M(d.id); openSheet({ id: m.id, kind: "mountain", text: m.name, noFocus: true }); return; }
     case "deldump": S.dumps = S.dumps.filter((x) => x.id !== d.id); break;
-    case "tidy": startTidy(); break;
+    case "tidy": startTidy(null, d.v === "pile" ? "pile" : undefined); break;
     case "breakb": startTidy(d.id); break;
     case "openm": S.mountain = d.id; window.scrollTo(0, 0); break;
     case "backm": S.mountain = null; break;
@@ -2251,7 +2605,7 @@ document.addEventListener("click", (e) => {
       const kind = d.kind || "pebble";
       const fk = focusKeys(); const fm = fk.length === 1 && M(fk[0]) ? fk[0] : null;
       const fa = "";
-      openSheet({ kind, text: "", b: d.b || null, m: d.m || S.mountain || fm, cat: fa, when: "today", mins: 10 }); return;
+      openSheet({ kind, text: "", b: d.b || null, m: d.m || S.mountain || fm, cat: fa, when: kind === "boulder" ? "week" : "today", mins: 10 }); return;
     }
     case "skind": keepSheetFields(); sheet.kind = d.k; renderSheet(); return;
     case "swhen": keepSheetFields(); sheet.when = d.v; sheet.noFocus = true; renderSheet(); return;
@@ -2280,11 +2634,13 @@ document.addEventListener("click", (e) => {
     case "helps": { const t = S.tidy, it = t.items[t.i]; const dump = S.dumps.find((x) => x.id === it.id); t.tmp.b = d.v || null; t.tmp.list = [cap(dump.text)]; t.tmp.fromDump = dump.id; t.step = "when"; break; }
     case "starter": { const inp = $("#pin"); inp.value = d.v.replace("___", "").replace("…", " "); inp.focus(); return; }
     case "unp": S.tidy.tmp.list.splice(+d.k, 1); S.tidyKeep = true; break;
-    case "breakdone": S.tidy.step = "when"; break;
-    case "when": {
+    case "breakdone": S.tidy.step = "mins"; break; // its pebbles follow the boulder's timing
+    case "bwhen": { const bo = B(S.tidy.items[S.tidy.i].id); if (bo) bo.when = d.v; S.tidy.step = "break"; break; }
+    case "when": S.tidy.tmp.when = d.v; S.tidy.step = "mins"; break; // then: about how long?
+    case "tmins": {
       const t = S.tidy, it = t.items[t.i];
       const bid = t.tmp.fromDump ? t.tmp.b : it.id;
-      t.tmp.list.forEach((txt) => S.pebbles.push(newPebble({ text: txt, b: bid, when: d.v })));
+      t.tmp.list.forEach((txt) => S.pebbles.push(newPebble({ text: txt, b: bid, when: t.tmp.when || "today", mins: +d.v })));
       t.made += t.tmp.list.length;
       if (t.tmp.fromDump) S.dumps = S.dumps.filter((x) => x.id !== t.tmp.fromDump);
       tidyNext(); break;
@@ -2296,26 +2652,29 @@ document.addEventListener("click", (e) => {
 function makeBoulderFromDump(mid) {
   const t = S.tidy, it = t.items[t.i]; const dump = S.dumps.find((x) => x.id === it.id);
   const b = { id: uid(), name: cap(dump.text), m: mid || null }; S.boulders.push(b); S.dumps = S.dumps.filter((x) => x !== dump);
-  t.items[t.i] = { kind: "boulder", id: b.id }; t.step = "break";
+  t.items[t.i] = { kind: "boulder", id: b.id }; t.step = "bwhen";
 }
 
 document.addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.target.dataset.form;
+  if (f === "tour") { tourMake(); return; }
   if (f === "dump") { const v = $("#dumpin").value.trim(); if (!v) return; S.dumps.unshift({ id: uid(), text: v }); render(); $("#dumpin").focus(); }
   if (f === "pebble") { const v = $("#pin").value.trim(); if (!v) return; S.tidy.tmp.list.push(cap(v)); S.tidyKeep = true; render(); $("#pin").focus(); }
   if (f === "sheet") {
-    const v = $("#stext").value.trim(); if (!v) { $("#stext").focus(); return; }
+    const v = $("#stext").value.trim(), more = sheet.more; sheet.more = false;
+    if (!v) { if (more || sheet.id) $("#stext").focus(); else closeSheet(); return; }
     keepSheetFields(); const s = sheet;
+    const again = () => { if (!more) return false; const nx = { kind: s.kind, m: s.m || null, b: s.b || null, when: s.when, mins: s.mins, cat: s.cat || "" }; nx.added = cap(v); render(); openSheet(nx); return true; };
     if (s.kind === "pebble") {
       if (s.id) { const p = P(s.id); p.text = v; p.b = s.b || null; p.when = s.when; p.mins = s.mins || p.mins; }
-      else S.pebbles.push(newPebble({ text: cap(v), b: s.b || null, when: s.when, mins: s.mins || 10, ...(s.b ? {} : s.cat ? { cat: s.cat } : {}) }));
+      else { S.pebbles.push(newPebble({ text: cap(v), b: s.b || null, when: s.when, mins: s.mins || 10, ...(s.b ? {} : s.cat ? { cat: s.cat } : {}) })); if (again()) return; }
     } else if (s.kind === "boulder") {
-      if (s.id) { const b = B(s.id); b.name = v; b.m = s.m || null; if ($("#sasel")) { if (s.cat) b.cat = s.cat; else delete b.cat; } }
-      else { const b = { id: uid(), name: cap(v), m: s.m || null }; if (s.cat) b.cat = s.cat; S.boulders.push(b); closeSheet(); startTidy(b.id); render(); return; }
+      if (s.id) { const b = B(s.id); b.name = v; b.m = s.m || null; b.when = s.when || "someday"; if ($("#sasel")) { if (s.cat) b.cat = s.cat; else delete b.cat; } }
+      else { const b = { id: uid(), name: cap(v), m: s.m || null }; b.when = s.when || "week"; if (s.cat) b.cat = s.cat; S.boulders.push(b); if (again()) return; closeSheet(); render(); toast(`<span><b>Boulder added</b>Tap it any time to add its pebbles.</span>`); return; }
     } else {
       if (s.id) M(s.id).name = v;
-      else { S.mountains.push({ id: uid(), name: cap(v), v: pickMtnV() }); toast(`<span class="mini-m" style="width:28px;height:22px"></span><span><b>New mountain</b>${esc(cap(v))}. Edit a boulder to move it here.</span>`); }
+      else { S.mountains.push({ id: uid(), name: cap(v), v: pickMtnV() }); if (again()) return; toast(`<span class="mini-m" style="width:28px;height:22px"></span><span><b>New mountain</b>${esc(cap(v))}. Edit a boulder to move it here.</span>`); }
     }
     closeSheet(); render();
   }
@@ -2323,7 +2682,6 @@ document.addEventListener("submit", (e) => {
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { if (sheet) closeSheet(); else if (S.guide) { S.guide = false; LS.set("pebbles-guided", true); render(); } else if (S.tidy) { S.tidy = null; render(); } } });
 render(true);
 startSync();
-const hasData = (d) => d && ["mountains", "boulders", "pebbles", "dumps"].some((k) => (d[k] || []).length);
 IDB.get().then((d) => {
   const here = dataOf();
   if (hasData(d) && !hasData(here)) { applyData(d); toast("<span><b>Welcome back</b>Your pebbles were restored from the backup copy.</span>", 5000); }
@@ -2331,7 +2689,7 @@ IDB.get().then((d) => {
 });
 /* outside Claude, a gentle nudge about once a week to save a copy you keep yourself */
 setTimeout(() => {
-  if (window.claude || !hasData(dataOf())) return;
+  if (window.claude || !hasData(dataOf()) || S.tour) return; // not mid-tutorial; it'll ask another day
   const last = LS.get("pebbles-backup-at", 0), nag = LS.get("pebbles-backup-nag", 0), week = 7 * 864e5;
   if (Date.now() - last > week && Date.now() - nag > week) { LS.set("pebbles-backup-nag", Date.now());
     toast(`<span style="flex:1;min-width:0"><b>Keep a copy of your pebbles</b>Save a backup now and then, just in case.</span><button class="btn" style="padding:8px 14px;flex:none;color:var(--ink);background:var(--surface)" data-act="datasheet">Back up</button>`, 10000); }
