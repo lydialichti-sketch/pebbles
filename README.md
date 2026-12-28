@@ -1,21 +1,21 @@
 # Pebbles
 
-A calm little to-do app for big goals, built around one idea: you don't do a mountain, you climb it.
+A calm to-do app for big goals: you don't do a mountain, you climb it.
 
-- **Mountains** are big goals.
-- **Boulders** are the main tasks on the way up.
-- **Pebbles** are tiny steps you can finish in one sitting.
+- **Mountains** are separate lists (each can have its own color).
+- **Boulders** are the big tasks.
+- **Pebbles** are small steps you can finish in one go.
 
-Three screens:
+Add tasks, use the **Workshop** tools (Shrink, Prioritize, Time, Sort) to break boulders into pebbles, then work through them in **Action**.
 
-- **Dump**: empty your head into the pile.
-- **Shape**: sort the pile into mountains, boulders and pebbles.
-- **Do**: one pebble at a time, or a timed run.
-
-It's a single `index.html` with no build step. Open it in a browser, or host it anywhere static (GitHub Pages works).
+It's a single `index.html` with no build step to run it. Open it in a browser, or host it anywhere static (GitHub Pages works).
 
 Outside Claude, your data is saved in your browser on that device.
 
 ## Use it like an app
 
 Open the GitHub Pages link in Safari on your iPhone, tap **Share → Add to Home Screen**. Each person who opens the link starts with their own empty Pebbles.
+
+## Pebbles Classic
+
+The earlier version of Pebbles still works at the `classic/` link (…/pebbles/classic/). Its saved tasks are still there.
