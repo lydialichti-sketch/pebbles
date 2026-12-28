@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>#catSortAll{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}#catSortAll .cs-chip{display:flex;width:100%;justify-content:flex-start;border-radius:14px;padding:14px 18px;white-space:normal;box-sizing:border-box}#csTimePicks:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #rbPickPanel:has(#rbChoose[aria-pressed="true"]) #rbTimePicks{display:flex!important;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #wShrink{order:-1}
-.ne-hero:has(#neMic:not([hidden])){min-height:118px;box-sizing:border-box}
-.ne-hero:has(#neMic:not([hidden])) .ne-x{top:auto;bottom:12px;right:16px;transform:none}
+#neMic{display:none!important}
+
 #actionList .block-row{touch-action:pan-y}
 #actionList .block-row.swiping{overflow:hidden;border-radius:22px}
 #actionList .block-row.swiping > :not(.swipe-del){translate:var(--sx,0px) 0}
@@ -2640,7 +2640,7 @@ body { background: var(--s3); }
 
   <!-- 0. Profiles home -->
   <section class="screen" id="homeView" hidden>
-    <p class="eyebrow app-ver" id="appVer">Pebbles · v2.2</p>
+    <p class="eyebrow app-ver" id="appVer">Pebbles · v2.3</p>
     <header class="home-head">
       <div>
         <h1>Mountains</h1>
