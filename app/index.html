@@ -9,6 +9,28 @@
 <style>#catSortAll{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}#catSortAll .cs-chip{display:flex;width:100%;justify-content:flex-start;border-radius:14px;padding:14px 18px;white-space:normal;box-sizing:border-box}#csTimePicks:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #rbPickPanel:has(#rbChoose[aria-pressed="true"]) #rbTimePicks{display:flex!important;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #wShrink{order:-1}
+#actionView .now-card > .eyebrow{display:none!important}
+/* ---------- Dark mode (data-dim="on"): grey backgrounds, colors stay ---------- */
+:root[data-dim="on"]{--bubble:#cdd1d6!important;--line:#a3a9b1!important;--shadow:0 10px 26px -14px rgba(0,0,0,.45)!important;--dim-bg:#5b6067;--dim-text:#eef0f2;--dim-muted:#cfd3d8}
+html[data-dim="on"],[data-dim="on"] body,[data-dim="on"] .screen,[data-dim="on"] #app{background:var(--dim-bg)!important}
+[data-dim="on"] :is(.screen > header h1,.screen > header > p,.screen > header .eyebrow,.screen > .eyebrow,.panel > header h1,.panel > header p,.ray-bar .eyebrow,.ray-bar .eyebrow *,.ray-bar .text-btn,.mtn-label,.app-ver,.home-head h1,#mtnBar .text-btn,.ne-title,.ne-top .ne-bulk,.picked-count,.pick-label,#pickTimeLabel,.marker-label,.empty,.now-label,.group-head h2,.group-head span,#bdSoundBox .eyebrow,#allLabel,.now-actions .text-btn,.now-actions .text-btn *,.add-task-link){color:var(--dim-text)!important}
+[data-dim="on"] :is(#tmTimePicks,#rbTimePicks,#csTimePicks)::before{color:var(--dim-muted)!important}
+[data-dim="on"] :is(#actionView .now-card > .eyebrow,#actionView > .eyebrow,#actionView .act-bar .eyebrow,#actionView .marker-label){color:var(--dim-text)!important;opacity:.9}
+[data-dim="on"] button#addMoreBtn,[data-dim="on"] #newProfileForm:not(.open){background:transparent!important;border:2px dashed #8b9098!important;color:var(--dim-muted)!important}
+[data-dim="on"] #newProfileForm:not(.open) *{color:var(--dim-text)!important}
+[data-dim="on"] #newProfileForm:not(.open) input::placeholder,[data-dim="on"] #customForm:not(.open) input::placeholder{color:var(--dim-text)!important;opacity:1}
+[data-dim="on"] #bdSoundBox button[aria-haspopup],[data-dim="on"] #bdSoundBox [role="listbox"],[data-dim="on"] #bdSoundBox [role="option"]:not([aria-selected="true"]){background:#cdd1d6!important}
+[data-dim="on"] .tabbar{background:#cdd1d6!important}
+
+.mtn-look{gap:8px!important}
+.mtn-look button{padding:0!important;box-sizing:border-box!important;min-width:0!important}
+.mtn-look .mtn-hues{gap:6px!important}
+.mtn-look .hue-swatch{width:28px!important;height:28px!important;flex:0 0 28px!important;border-width:2px!important}
+.mtn-look .mtn-ink{padding:3px!important;gap:4px!important}
+.mtn-look .ink-a{width:28px!important;height:28px!important;font-size:.9rem!important}
+.mtn-repeat{flex:0 0 auto;width:36px;height:36px;border-radius:14px;border:1.5px solid hsl(var(--th) 40% 80%);background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0}
+.mtn-repeat svg{width:20px;height:20px}
+.mtn-repeat[aria-pressed="true"]{background:hsl(var(--th) 56% 66%);border-color:transparent;color:var(--accent-ink,#fff)}
 #neMic{display:none!important}
 
 #actionList .block-row{touch-action:pan-y}
@@ -109,6 +131,7 @@ button.primary-btn:disabled,button.save-btn:disabled,button.ne-add:disabled,butt
 #timeView #tmPickPanel:has(#tmChoose[aria-pressed="true"]) #tmTimePicks{display:flex!important;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #pickPanel:has(#rayChoose[aria-pressed="true"]) #listPicks{display:flex!important;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #pickPanel:has(#rayChoose[aria-pressed="true"]) #pickTimeLabel{display:block!important}#rayView #rayDoneBtn{display:flex!important;width:100%;margin-top:12px;justify-content:center;font-size:0}#rayView #rayDoneBtn::before{content:"It's done";font-size:1.05rem;font-weight:600}#rayView #canBtn[aria-pressed="false"]{background:hsl(var(--th) 61% 85%)}#newProfileForm.inline-form{display:flex;align-items:center;justify-content:center;min-height:124px;margin-top:14px;padding:0;background:transparent;border:2px dashed hsl(var(--th) 46% 80%);border-radius:22px;box-shadow:none}#newProfileForm button{display:none}#newProfileForm.open{border:0;background:#fff;box-shadow:0 6px 18px rgba(60,70,120,.18);justify-content:space-between;padding:18px 22px;gap:12px}#newProfileForm.open button[type="submit"]{display:inline-flex;flex:none}#newProfileForm.open #newProfileInput{text-align:left;font-size:1.2rem;color:#1f2a2a}#newProfileInput{flex:1;width:100%;background:transparent!important;border:0!important;box-shadow:none!important;text-align:center;font-size:1.1rem;color:#5d6b66}.bfly,#bflyNowBtn,p.setting-note:has(+ #bflyNowBtn){display:none!important}#neAdd,#neAdd:disabled{opacity:1;background:hsl(var(--th) 57% 77%)!important;color:hsl(var(--th) 41% 21%)!important}#chips{display:flex;flex-direction:column;align-items:stretch;gap:8px}#chips .chip{display:flex;justify-content:space-between;align-items:center;width:100%;border-radius:14px;padding:14px 18px;white-space:normal;box-sizing:border-box}#chips .chip[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--peri-deep)}#chips .chip[aria-pressed="true"]::after{content:"\2713";color:var(--peri-deep);font-weight:700;margin-left:12px}.ico{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:none;border-radius:18px;background:hsl(var(--th) 59% 88%);border:1px solid hsl(var(--th) 58% 84%);color:hsl(var(--th) 47% 35%);box-sizing:border-box}.ico svg{width:34px;height:34px;margin:0}html,body,.screen,#app{background:hsl(var(--th) 65% 89%)!important;background-image:none!important}.sky{display:none!important}#bulkBar,#bulkAddBtn{display:none!important}#rbSortPanel header p,.rb-nav > p{display:none}#rbSortPanel .rb-nav{display:none}#rbSortPanel .rb-card-wrap{position:relative}#rbBackBtn,#rbFwdBtn{position:absolute;top:calc(100% + 72px);transform:translateY(-50%);z-index:2}#rbBackBtn{left:14px}#rbFwdBtn{right:14px}.ray-nav #canBtn{width:100%;height:auto;aspect-ratio:auto;min-height:52px;padding:14px 20px;border-radius:999px;white-space:nowrap;writing-mode:horizontal-tb}#catSortMore{background:var(--peri-deep);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<script>try{if(localStorage.getItem("brain-dump-dim")==="on")document.documentElement.dataset.dim="on";}catch(e){}</script>
 <script>try{var h=localStorage.getItem("brain-dump-hue");if(h){var t={teal:178,blue:210,purple:229,yellow:46,green:135}[h];if(t!=null){document.documentElement.style.setProperty("--th",t);document.documentElement.dataset.hue=h;document.documentElement.dataset.ink=localStorage.getItem("brain-dump-ink")||(["yellow","green","teal"].indexOf(h)>-1?"dark":"light");}}}catch(e){}</script>
 <title>Pebbles</title>
 
@@ -2470,6 +2493,13 @@ body { background: var(--s3); }
         <button type="button" role="radio" data-look-choice="auto">Match device</button>
       </div>
     </section>
+    <section class="setting-card" id="dimCard">
+      <p class="eyebrow">Dark mode</p>
+      <div class="seg" role="radiogroup" aria-label="Dark mode" id="dimSeg">
+        <button type="button" role="radio" data-dim-choice="off">Off</button>
+        <button type="button" role="radio" data-dim-choice="on">On</button>
+      </div>
+    </section>
     <section class="setting-card">
       <p class="eyebrow">Keep screen on in Action</p>
       <div class="seg" role="radiogroup" aria-label="Keep screen on in Action" id="awakeSeg">
@@ -2648,7 +2678,7 @@ body { background: var(--s3); }
 
   <!-- 0. Profiles home -->
   <section class="screen" id="homeView" hidden>
-    <p class="eyebrow app-ver" id="appVer">Pebbles · v2.3</p>
+    <p class="eyebrow app-ver" id="appVer">Pebbles · v2.4</p>
     <header class="home-head">
       <div>
         <h1>Mountains</h1>
@@ -4528,6 +4558,29 @@ body { background: var(--s3); }
     if (isMaster) state.smaller.forEach(s => { if (s.masterId === row.id && !s.original) s.done = val; });
     else if (!row.original) { const m = state.items.find(i => i.id === row.masterId); if (m) m.done = val; }
     save();
+    if (val) checkRepeat();
+  }
+  // Repeating mountains: once every task is finished, the whole list comes back fresh
+  let repeatTimer = null;
+  function checkRepeat() {
+    let p = null; try { p = currentProfile(); } catch (e) {}
+    if (!p || !p.repeat) return;
+    const pebs = state.smaller, rocks = state.items;
+    const list = pebs.length ? pebs : rocks;
+    if (!list.length || list.some(x => !x.done)) return;
+    clearTimeout(repeatTimer);
+    const id = p.id;
+    repeatTimer = setTimeout(() => {
+      let cur = null; try { cur = currentProfile(); } catch (e) {}
+      if (!cur || cur.id !== id || !cur.repeat) return;
+      if ((state.smaller.length ? state.smaller : state.items).some(x => !x.done)) return;
+      state.items.forEach(x => { x.done = false; });
+      state.smaller.forEach(x => { x.done = false; });
+      save();
+      if (!$("actionView").hidden) renderAction(true);
+      if (!$("listView").hidden) renderList();
+      showToast("All done! The list starts again.");
+    }, 1800);
   }
 
   // ---------- Editing a task ----------
@@ -6137,6 +6190,7 @@ body { background: var(--s3); }
   function applyMtnHue() {
     let k = "purple", ink = "";
     try { k = currentProfile().hue || "purple"; ink = currentProfile().ink || ""; } catch (e) {}
+    if (!$("homeView").hidden) { k = "purple"; ink = ""; }   // the Mountains screen always stays purple
     ink = ink || defaultInk(k);
     const d = document.documentElement.dataset;
     if (d.hue !== k || d.ink !== ink || !document.documentElement.style.getPropertyValue("--th")) applyHue(k, ink);
@@ -8409,6 +8463,7 @@ body { background: var(--s3); }
       const card = document.createElement("div");
       card.className = "profile-card" + (p.id === profiles.current ? " current" : "");
       card.style.setProperty("--th", hueNum(p.hue || "purple"));
+      if (p.repeat) card.classList.add("repeats");
 
       if (renaming === p.id) {
         const f = document.createElement("form");
@@ -8477,9 +8532,18 @@ body { background: var(--s3); }
           });
         };
         drawInk();
+        // Repeat: when every task is finished, the list starts again
+        const rep = document.createElement("button");
+        rep.type = "button";
+        rep.className = "mtn-repeat";
+        rep.title = "Repeat this list";
+        rep.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-5l2 2"/><path d="M20 4v4h-4"/><path d="M20 13a8 8 0 0 1-14 5l-2-2"/><path d="M4 20v-4h4"/></svg>';
+        const drawRep = () => { rep.setAttribute("aria-pressed", String(!!p.repeat)); rep.setAttribute("aria-label", p.repeat ? "Repeat is on: the list starts again when it's finished" : "Repeat is off"); };
+        drawRep();
+        rep.onclick = () => { if (p.repeat) delete p.repeat; else p.repeat = true; saveProfiles(); drawRep(); card.classList.toggle("repeats", !!p.repeat); if (p.repeat && p.id === profiles.current) checkRepeat(); inp.focus(); };
         const look = document.createElement("div");
         look.className = "mtn-look";
-        look.append(hues, inkRow);
+        look.append(hues, inkRow, rep);
         f.append(look);
         f.onsubmit = (e) => { e.preventDefault(); const n = clean(inp.value); if (n) { p.name = n; saveProfiles(); } renaming = null; renderHome(); };
         inp.onkeydown = (e) => { if (e.key === "Escape") { renaming = null; renderHome(); } };
@@ -8525,6 +8589,7 @@ body { background: var(--s3); }
       const meta = document.createElement("span");
       meta.className = "profile-meta";
       meta.textContent = total ? `${plural(total, "task", "tasks")} · ${done} done` : "No tasks yet";
+      if (p.repeat) meta.textContent += " · repeats";
       open.append(name, meta);
       const art = document.createElement("span");
       art.className = "profile-mtn";
@@ -8864,6 +8929,24 @@ body { background: var(--s3); }
     list.addEventListener("touchcancel", end);
     // Tap anywhere else to put it back
     document.addEventListener("pointerdown", (e) => { if (open && !open.contains(e.target)) close(open); }, true);
+  })();
+  // Dark mode: dark slate backgrounds, light grey cards and buttons
+  (function dimMode() {
+    const paint = () => {
+      const on = document.documentElement.dataset.dim === "on";
+      document.querySelectorAll("[data-dim-choice]").forEach(b => {
+        const sel = (b.dataset.dimChoice === "on") === on;
+        b.setAttribute("aria-checked", String(sel));
+        b.classList.toggle("on", sel);
+      });
+    };
+    document.querySelectorAll("[data-dim-choice]").forEach(b => b.addEventListener("click", () => {
+      const on = b.dataset.dimChoice === "on";
+      if (on) document.documentElement.dataset.dim = "on"; else delete document.documentElement.dataset.dim;
+      try { localStorage.setItem("brain-dump-dim", on ? "on" : "off"); } catch (e) {}
+      paint();
+    }));
+    paint();
   })();
   // Mountains screen: the Edit mountains button sits on the title's line
   (function mtnBarInTitle() { const bar = $("mtnBar"), head = document.querySelector("#homeView .home-head"); if (bar && head) head.append(bar); })();
