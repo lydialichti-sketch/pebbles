@@ -1,11 +1,11 @@
 {
-  "name": "Pebbles Classic",
-  "short_name": "Pebbles Classic",
+  "name": "Pebbles",
+  "short_name": "Pebbles",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#D9DEF5",
-  "theme_color": "#D9DEF5",
+  "background_color": "#D0D9F5",
+  "theme_color": "#D0D9F5",
   "icons": [
     {
       "src": "icon-192.png?v=3",
