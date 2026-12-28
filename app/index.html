@@ -9,6 +9,8 @@
 <style>#catSortAll{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}#catSortAll .cs-chip{display:flex;width:100%;justify-content:flex-start;border-radius:14px;padding:14px 18px;white-space:normal;box-sizing:border-box}#csTimePicks:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #rbPickPanel:has(#rbChoose[aria-pressed="true"]) #rbTimePicks{display:flex!important;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #wShrink{order:-1}
+#backupCard .primary-btn,#backupCard .ghost-btn{margin:0}
+#backupCard #bkRestoreBtn:disabled{opacity:.5}
 :root:not([data-look="dark"])[data-ink="dark"]{--ink:#141414;--muted:#4a4a4a}
 :root:not([data-look="dark"])[data-ink="dark"] :is(button.primary-btn,button.save-btn,button.ne-add,button.done-big,button.ghost-btn,.primary-btn,.go-btn){color:#141414!important}
 :root:not([data-look="dark"])[data-ink="dark"] body{color:#141414}
@@ -2461,6 +2463,19 @@ body { background: var(--s3); }
         <button type="button" role="radio" data-awake="off">Off</button>
       </div>
       <p class="setting-note" id="awakeNote"></p>
+    </section>
+    <section class="setting-card" id="backupCard">
+      <p class="eyebrow">Back up your tasks</p>
+      <p class="setting-note">Saves every mountain, boulder and pebble into one backup you keep. It stays on your device: nothing is sent anywhere.</p>
+      <button class="primary-btn" id="bkSaveBtn" type="button">Save a backup file</button>
+      <button class="ghost-btn" id="bkCopyBtn" type="button">Copy backup code</button>
+      <p class="eyebrow" style="margin-top:8px">Restore</p>
+      <p class="setting-note">Replaces everything in this app with a backup. Choose a backup file, or paste a backup code.</p>
+      <button class="ghost-btn" id="bkFileBtn" type="button">Choose a backup file</button>
+      <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+      <textarea id="bkPaste" rows="3" placeholder="Or paste a backup code here" aria-label="Backup code" style="width:100%;box-sizing:border-box;border-radius:16px;border:1.5px solid var(--line);padding:12px;font:inherit;background:var(--bg);color:var(--ink)"></textarea>
+      <button class="ghost-btn" id="bkRestoreBtn" type="button" disabled>Restore this code</button>
+      <p class="setting-note" id="bkNote" aria-live="polite"></p>
     </section>
     <section class="setting-card">
       <p class="eyebrow">Visitors</p>
@@ -8758,6 +8773,120 @@ body { background: var(--s3); }
   $("catSortSkip").addEventListener("click", () => { csPos++; csAll = false; renderCatSort(); });
   $("catSortBack").addEventListener("click", () => { if (csPos > 0) { csPos--; csAll = false; renderCatSort(); } });
   $("catSortTopExit").addEventListener("click", () => showWorkshop());
+  // ---------- Backup: save everything to a file or code the person keeps, and bring it back ----------
+  (function backups() {
+    const note = (t) => { $("bkNote").textContent = t; };
+    function makeBackup() {
+      const data = {};
+      profiles.list.forEach(p => { data[p.id] = p.id === profiles.current ? state : readProfile(p.id); });
+      return JSON.stringify({ app: "pebbles", version: 1, savedAt: new Date().toISOString(), profiles: { current: profiles.current, list: profiles.list }, data });
+    }
+    const stampName = () => new Date().toISOString().slice(0, 10);
+    let dl = null;   // inside Claude, files are saved through Claude's own download
+    if (window.claude && window.claude.use) claude.use("downloads").then(d => { dl = d; }, () => {});
+    $("bkSaveBtn").addEventListener("click", async () => {
+      const name = `Pebbles backup ${stampName()}.json`;
+      if (dl) {
+        try { await dl.save({ filename: name, data: makeBackup() }); note("Backup file saved. Keep it somewhere safe, like Files or iCloud Drive."); }
+        catch (e) { note("The file wasn't saved. Try again, or use Copy backup code."); }
+        return;
+      }
+      try {
+        const blob = new Blob([makeBackup()], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        note("Backup file saved. Keep it somewhere safe, like Files or iCloud Drive.");
+      } catch (e) { note("Couldn't save a file here. Try Copy backup code instead."); }
+    });
+    $("bkCopyBtn").addEventListener("click", async () => {
+      const code = makeBackup();
+      try { await navigator.clipboard.writeText(code); note("Backup code copied. Paste it into a note or message to yourself to keep it."); }
+      catch (e) { $("bkPaste").value = code; $("bkPaste").select(); note("Copying isn't allowed here, so the code is in the box below: select it all and copy it yourself."); }
+    });
+    function parse(text) {
+      let b = null;
+      try { b = JSON.parse(text); } catch (e) {}
+      if (!b || b.app !== "pebbles" || !b.profiles || !Array.isArray(b.profiles.list) || !b.profiles.list.length || !b.data) return null;
+      return b;
+    }
+    let pending = null, armed = false, armTimer = null;
+    function offer(b) {
+      pending = b; armed = false;
+      const when = b.savedAt ? new Date(b.savedAt).toLocaleString() : "an earlier date";
+      const n = b.profiles.list.length;
+      $("bkRestoreBtn").disabled = false;
+      $("bkRestoreBtn").textContent = "Restore this backup";
+      note(`Backup from ${when}, with ${plural(n, "mountain", "mountains")}. Restoring replaces everything in this app now.`);
+    }
+    function restore(b) {
+      const now = Date.now();
+      const keepIds = new Set(b.profiles.list.map(p => p.id));
+      const oldIds = profiles.list.map(p => p.id);
+      oldIds.forEach(id => readProfile(id));   // remember what's here now, so the backup replaces it
+      profiles.list = b.profiles.list.map(p => Object.assign({}, p, { _t: now }));
+      profiles.current = keepIds.has(b.profiles.current) ? b.profiles.current : profiles.list[0].id;
+      saveProfiles();
+      profiles.list.forEach(p => { p._t = now; });
+      lsSet(PROFILES_KEY, JSON.stringify(profiles));
+      profiles.list.forEach(p => {
+        if (!mem[p.id]) readProfile(p.id);
+        const st = Object.assign(blankState(), JSON.parse(JSON.stringify(b.data[p.id] || {})));
+        saveFor(p.id, st);
+        // The backup wins over anything synced earlier
+        st._gone = {};
+        ["items", "smaller"].forEach(k => (st[k] || []).forEach(x => { x._t = now; }));
+        st._ft = st._ft || {};
+        Object.keys(st._ft).forEach(f => { st._ft[f] = now; });
+        ["items", "smaller"].forEach(k => { st._ft[k] = now; });
+        lsSet(keyFor(p.id), JSON.stringify(st));
+        snaps[p.id] = snapOf(st);
+      });
+      oldIds.filter(id => !keepIds.has(id)).forEach(id => { try { localStorage.removeItem(keyFor(id)); } catch (e) {} delete mem[id]; delete snaps[id]; });
+      scheduleCloud();
+      openProfile(profiles.current);
+      showToast("Backup restored.");
+    }
+    $("bkFileBtn").addEventListener("click", () => $("bkFile").click());
+    $("bkFile").addEventListener("change", async () => {
+      const f = $("bkFile").files[0];
+      $("bkFile").value = "";
+      if (!f) return;
+      const b = parse(await f.text());
+      if (!b) { note("That file isn't a Pebbles backup."); return; }
+      offer(b);
+    });
+    $("bkPaste").addEventListener("input", () => {
+      const t = $("bkPaste").value.trim();
+      pending = null;
+      $("bkRestoreBtn").disabled = !t;
+      $("bkRestoreBtn").textContent = "Restore this code";
+      if (!t) note("");
+    });
+    $("bkRestoreBtn").addEventListener("click", () => {
+      if (!pending) {
+        const b = parse($("bkPaste").value.trim());
+        if (!b) { note("That code isn't a Pebbles backup. Make sure you pasted all of it."); return; }
+        offer(b);
+      }
+      if (!armed) {
+        armed = true;
+        $("bkRestoreBtn").textContent = "Tap again to replace everything";
+        clearTimeout(armTimer);
+        armTimer = setTimeout(() => { armed = false; $("bkRestoreBtn").textContent = "Restore this backup"; }, 4000);
+        return;
+      }
+      clearTimeout(armTimer);
+      const b = pending; pending = null; armed = false;
+      $("bkPaste").value = "";
+      $("bkRestoreBtn").disabled = true;
+      $("bkRestoreBtn").textContent = "Restore this code";
+      note("");
+      restore(b);
+    });
+  })();
   // Show which mountain you're on at the top of every screen (except the mountains list itself)
   (function mountainLabels() {
     const skip = new Set(["homeView", "roomsView", "workshopView", "listView", "hubView"]);   // these already show it
