@@ -7,9 +7,9 @@ tags = '''<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pebbles">
 <meta name="theme-color" content="#D0D9F5">
-<link rel="manifest" href="manifest.webmanifest?v=4">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
-<link rel="icon" type="image/png" href="icon-192.png?v=4">
+<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=5">
+<link rel="icon" type="image/png" href="icon-192.png?v=5">
 '''
 v = s.index('<meta name=viewport'); k = s.index('>', v) + 1   # after the charset and viewport tags
 s = s[:k] + tags + s[k:]
