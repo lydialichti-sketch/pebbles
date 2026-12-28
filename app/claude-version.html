@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>#catSortAll{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}#catSortAll .cs-chip{display:flex;width:100%;justify-content:flex-start;border-radius:14px;padding:14px 18px;white-space:normal;box-sizing:border-box}#csTimePicks:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #rbPickPanel:has(#rbChoose[aria-pressed="true"]) #rbTimePicks{display:flex!important;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #wShrink{order:-1}
+#settingsView .setting-card:has([data-look-choice]){display:none!important}
 #backupCard .primary-btn,#backupCard .ghost-btn{margin:0}
 #backupCard #bkRestoreBtn:disabled{opacity:.5}
 :root:not([data-look="dark"])[data-ink="dark"]{--ink:#141414;--muted:#4a4a4a}
@@ -2628,7 +2629,7 @@ body { background: var(--s3); }
   <section class="screen" id="homeView" hidden>
     <header class="home-head">
       <div>
-        <h1>Pebbles</h1>
+        <h1>Mountains</h1>
         <p>Each profile keeps its own categories, lists and progress.</p>
       </div>
       <button hidden class="look-btn" type="button" data-open-settings aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -3153,7 +3154,8 @@ body { background: var(--s3); }
     }
     paintLookChoice();
   }
-  try { const saved = localStorage.getItem(LOOK_KEY); if (saved === "dark" || saved === "light") document.documentElement.dataset.look = saved; else if (saved === null) document.documentElement.dataset.look = "light"; } catch {}
+  // Dark mode is set aside for now: the app always opens in light mode
+  document.documentElement.dataset.look = "light";
   document.querySelectorAll("[data-look-choice]").forEach(b => b.addEventListener("click", () => setLook(b.dataset.lookChoice)));
 
   // ---------- Settings panel ----------
@@ -8767,6 +8769,7 @@ body { background: var(--s3); }
   $("catSortTopExit").addEventListener("click", () => showWorkshop());
   // ---------- Backup: save everything to a file or code the person keeps, and bring it back ----------
   (function backups() {
+    $("settingsView").append($("backupCard"));   // the last setting
     const note = (t) => { $("bkNote").textContent = t; };
     function makeBackup() {
       const data = {};
