@@ -9,6 +9,13 @@
 <style>#catSortAll{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}#catSortAll .cs-chip{display:flex;width:100%;justify-content:flex-start;border-radius:14px;padding:14px 18px;white-space:normal;box-sizing:border-box}#csTimePicks:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #rbPickPanel:has(#rbChoose[aria-pressed="true"]) #rbTimePicks{display:flex!important;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #wShrink{order:-1}
+#actionList .block-row{touch-action:pan-y}
+#actionList .block-row.swiping{overflow:hidden;border-radius:22px}
+#actionList .block-row.swiping > :not(.swipe-del){translate:var(--sx,0px) 0}
+#actionList .block-row.swipe-anim > :not(.swipe-del){transition:translate .2s ease}
+#actionList .block-row.swiping > .task-block{position:relative;z-index:1}
+#actionList .block-row.swiping > .block-edit,#actionList .block-row.swiping > .block-info{z-index:2}
+.swipe-del{position:absolute;right:0;top:0;bottom:0;width:96px;border:0;border-radius:22px;background:#d9534f;color:#fff!important;font:700 .95rem var(--font-body);cursor:pointer;z-index:0}
 #homeView .app-ver{margin:0 0 4px;font-weight:700;opacity:.75}
 #homeView .home-head{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #homeView .home-head h1{margin:0}
@@ -8781,6 +8788,81 @@ body { background: var(--s3); }
   $("catSortBack").addEventListener("click", () => { if (csPos > 0) { csPos--; csAll = false; renderCatSort(); } });
   $("catSortTopExit").addEventListener("click", () => showWorkshop());
   // ---------- Backup: save everything to a file or code the person keeps, and bring it back ----------
+  // Action: slide a task to the left to show Delete
+  (function swipeToDelete() {
+    const list = $("actionList");
+    if (!list) return;
+    const OPEN = -96;
+    let open = null;   // the row showing Delete
+    const setX = (li, x, anim) => {
+      li.classList.add("swiping");
+      li.classList.toggle("swipe-anim", !!anim);
+      li.style.setProperty("--sx", x + "px");
+    };
+    const close = (li, anim = true) => {
+      if (!li) return;
+      setX(li, 0, anim);
+      setTimeout(() => { if (li.style.getPropertyValue("--sx") === "0px") { li.classList.remove("swiping"); const d = li.querySelector(".swipe-del"); if (d) d.remove(); } }, 220);
+      if (open === li) open = null;
+    };
+    function delBtn(li) {
+      let d = li.querySelector(".swipe-del");
+      if (d) return d;
+      d = document.createElement("button");
+      d.type = "button";
+      d.className = "swipe-del";
+      d.textContent = "Delete";
+      d.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const id = li.dataset.id;
+        const i = state.smaller.findIndex(x => x.id === id);
+        if (i === -1) return;
+        const [row] = state.smaller.splice(i, 1);
+        open = null;
+        save();
+        renderAction();
+        showToast(`Deleted \u201c${row.text}\u201d.`, () => {
+          state.smaller.splice(Math.min(i, state.smaller.length), 0, row);
+          save();
+          renderAction();
+        });
+      });
+      li.prepend(d);
+      return d;
+    }
+    let st = null;   // { li, x, y, mode, base }
+    list.addEventListener("touchstart", (e) => {
+      const li = e.target.closest(".block-row");
+      if (!li || li.classList.contains("marker") || e.target.closest(".swipe-del")) return;
+      if (open && open !== li) close(open);
+      const t = e.touches[0];
+      st = { li, x: t.clientX, y: t.clientY, mode: null, base: open === li ? OPEN : 0 };
+    }, { passive: true });
+    list.addEventListener("touchmove", (e) => {
+      if (!st || dragState) return;
+      const t = e.touches[0], dx = t.clientX - st.x, dy = t.clientY - st.y;
+      if (!st.mode) {
+        if (Math.hypot(dx, dy) < 10) return;
+        st.mode = Math.abs(dx) > Math.abs(dy) * 1.2 && (dx < 0 || st.base) ? "swipe" : "scroll";
+        if (st.mode === "swipe") delBtn(st.li);
+      }
+      if (st.mode !== "swipe") return;
+      e.preventDefault();
+      setX(st.li, Math.max(OPEN - 30, Math.min(0, st.base + dx)), false);
+    }, { passive: false });
+    const end = () => {
+      if (!st) return;
+      const { li, mode } = st; st = null;
+      if (mode !== "swipe") return;
+      suppressClick = true; setTimeout(() => { suppressClick = false; }, 80);
+      const x = parseFloat(li.style.getPropertyValue("--sx")) || 0;
+      if (x < OPEN / 2) { setX(li, OPEN, true); open = li; } else close(li);
+    };
+    list.addEventListener("touchend", end);
+    list.addEventListener("touchcancel", end);
+    // Tap anywhere else to put it back
+    document.addEventListener("pointerdown", (e) => { if (open && !open.contains(e.target)) close(open); }, true);
+  })();
   // Mountains screen: the Edit mountains button sits on the title's line
   (function mtnBarInTitle() { const bar = $("mtnBar"), head = document.querySelector("#homeView .home-head"); if (bar && head) head.append(bar); })();
   (function backups() {
@@ -8899,7 +8981,7 @@ body { background: var(--s3); }
   })();
   // Show which mountain you're on at the top of every screen (except the mountains list itself)
   (function mountainLabels() {
-    const skip = new Set(["homeView", "roomsView", "workshopView", "listView", "hubView"]);   // these already show it
+    const skip = new Set(["homeView", "roomsView", "workshopView", "listView", "hubView", "pickView"]);   // these already show it
     const screens = [...document.querySelectorAll("section.screen")].filter(s => !skip.has(s.id));
     screens.forEach(s => {
       const p = document.createElement("p");
