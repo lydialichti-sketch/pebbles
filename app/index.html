@@ -9,6 +9,10 @@
 <style>#catSortAll{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:8px}#catSortAll .cs-chip{display:flex;width:100%;justify-content:flex-start;border-radius:14px;padding:14px 18px;white-space:normal;box-sizing:border-box}#csTimePicks:not([hidden]){display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #rbPickPanel:has(#rbChoose[aria-pressed="true"]) #rbTimePicks{display:flex!important;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 #wShrink{order:-1}
+#homeView .app-ver{margin:0 0 4px;font-weight:700;opacity:.75}
+#homeView .home-head{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#homeView .home-head h1{margin:0}
+#homeView .home-head #mtnBar{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
 #settingsView .setting-card:has([data-look-choice]){display:none!important}
 #backupCard .primary-btn,#backupCard .ghost-btn{margin:0}
 #backupCard #bkRestoreBtn:disabled{opacity:.5}
@@ -2635,6 +2639,7 @@ body { background: var(--s3); }
 
   <!-- 0. Profiles home -->
   <section class="screen" id="homeView" hidden>
+    <p class="eyebrow app-ver" id="appVer">Pebbles · v2.0</p>
     <header class="home-head">
       <div>
         <h1>Mountains</h1>
@@ -8776,6 +8781,8 @@ body { background: var(--s3); }
   $("catSortBack").addEventListener("click", () => { if (csPos > 0) { csPos--; csAll = false; renderCatSort(); } });
   $("catSortTopExit").addEventListener("click", () => showWorkshop());
   // ---------- Backup: save everything to a file or code the person keeps, and bring it back ----------
+  // Mountains screen: the Edit mountains button sits on the title's line
+  (function mtnBarInTitle() { const bar = $("mtnBar"), head = document.querySelector("#homeView .home-head"); if (bar && head) head.append(bar); })();
   (function backups() {
     $("settingsView").append($("backupCard"));   // the last setting
     const note = (t) => { $("bkNote").textContent = t; };
