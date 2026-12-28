@@ -19,3 +19,7 @@ Outside Claude, your data is saved in your browser on that device.
 ## Use it like an app
 
 Open the GitHub Pages link in Safari on your iPhone, tap **Share → Add to Home Screen**. Each person who opens the link starts with their own empty Pebbles.
+
+## The new Pebbles
+
+A new version of Pebbles is at the `app/` link (…/pebbles/app/). Add it to your home screen the same way. The original stays at the main link for now, so nothing saved in it is lost.
