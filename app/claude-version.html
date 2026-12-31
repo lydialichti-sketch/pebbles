@@ -4552,27 +4552,15 @@ body { background: var(--s3); }
     save();
     if (val) checkRepeat();
   }
-  // Repeating mountains: once every task is finished, the whole list comes back fresh
-  let repeatTimer = null;
-  function checkRepeat() {
-    let p = null; try { p = currentProfile(); } catch (e) {}
-    if (!p || !p.repeat) return;
-    const pebs = state.smaller, rocks = state.items;
-    const list = pebs.length ? pebs : rocks;
-    if (!list.length || list.some(x => !x.done)) return;
-    clearTimeout(repeatTimer);
-    const id = p.id;
-    repeatTimer = setTimeout(() => {
-      let cur = null; try { cur = currentProfile(); } catch (e) {}
-      if (!cur || cur.id !== id || !cur.repeat) return;
-      if ((state.smaller.length ? state.smaller : state.items).some(x => !x.done)) return;
-      state.items.forEach(x => { x.done = false; });
-      state.smaller.forEach(x => { x.done = false; });
-      save();
-      if (!$("actionView").hidden) renderAction(true);
-      if (!$("listView").hidden) renderList();
-      showToast("All done! The list starts again.");
-    }, 1800);
+  // Repeating mountains: when every task is finished, the All done card offers "Start again"
+  function checkRepeat() {}
+  function resetRepeat() {
+    state.items.forEach(x => { x.done = false; });
+    state.smaller.forEach(x => { x.done = false; });
+    save();
+    if (!$("actionView").hidden) renderAction(true);
+    if (!$("listView").hidden) renderList();
+    showToast("Fresh start: the list is ready again.");
   }
 
   // ---------- Editing a task ----------
@@ -7012,6 +7000,20 @@ body { background: var(--s3); }
       b.onclick = () => showWorkshop();
     } else {
       h.textContent = "All done!";
+      let rep = false; try { rep = !!currentProfile().repeat; } catch (e) {}
+      if (rep) {
+        // A repeating list: offer to start it again
+        p.textContent = "Every task is finished. Start the list again?";
+        b.textContent = "Start again";
+        b.onclick = () => resetRepeat();
+        const w = document.createElement("button");
+        w.type = "button";
+        w.className = "ghost-btn";
+        w.textContent = "Back to the Workshop";
+        w.onclick = () => showWorkshop();
+        box.append(h, p, b, w);
+        return box;
+      }
       p.textContent = "Every pebble is finished. Pop them, or drag one back up to do it again.";
       b.textContent = "Back to the Workshop";
       b.onclick = () => showWorkshop();
