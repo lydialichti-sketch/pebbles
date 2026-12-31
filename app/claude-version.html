@@ -2682,7 +2682,7 @@ body { background: var(--s3); }
 
   <!-- 0. Profiles home -->
   <section class="screen" id="homeView" hidden>
-    <p class="eyebrow app-ver" id="appVer">Pebbles <span class="ver">v2.7</span></p>
+    <p class="eyebrow app-ver" id="appVer">Pebbles <span class="ver">v2.8</span></p>
     <header class="home-head">
       <div>
         <h1>Mountains</h1>
@@ -9005,7 +9005,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     if (k === "yellow") back = `<g stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9">${[-70,-40,-10,20,50,80,110].map(a => { const r = Math.PI * (a - 90) / 180; return `<line x1="${62 + Math.cos(r) * 17}" y1="${30 + Math.sin(r) * 17}" x2="${62 + Math.cos(r) * 23}" y2="${30 + Math.sin(r) * 23}"/>`; }).join("")}</g><circle cx="62" cy="30" r="13" fill="hsl(44 90% 70%)"/>`;
     if (k === "blue") deco = `<g fill="hsl(${h} 30% 30%)">${[[4,72,14],[11,72,18],[18,72,12],[78,72,15],[85,72,19],[92,72,13]].map(([x,y,t]) => `<path d="M${x} ${y - t}l${t * .32} ${t}h-${t * .64}z"/>`).join("")}</g>`;
     if (k === "purple") deco = `<path d="M37 16V4" stroke="hsl(${h} 50% 26%)" stroke-width="1.6"/><path d="M37.6 4.2l9 2.8-9 2.8z" fill="hsl(${h} 60% 40%)"/>`;
-    if (k === "green") back = `<path d="M10 22c4-3 7 0 11-2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/><path d="M66 14c3-2 5 0 8-1.5M72 22c2.5-1.6 4.5 0 7-1.2" stroke="hsl(${h} 30% 40%)" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".6"/>`;
+    if (k === "green") back = `<g fill="#fff" opacity=".85"><path d="M6 20a4 4 0 0 1 4-4 5 5 0 0 1 9 1 3.2 3.2 0 0 1 2.5 3z"/><path d="M14 30a3 3 0 0 1 3-3 4 4 0 0 1 7 .8 2.4 2.4 0 0 1 2 2.2z" opacity=".8"/></g><g fill="none" stroke="hsl(${h} 25% 32%)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${[[68,12,1.1],[80,18,.85],[72,24,.7]].map(([x,y,z]) => `<path d="M${x - 5 * z} ${y}q${2.5 * z} ${-3 * z} ${5 * z} 0q${2.5 * z} ${-3 * z} ${5 * z} 0"/>`).join("")}</g>`;
     const ground = k === "green" ? `hsl(${h} 38% 72%)` : `hsl(${h} 40% 92%)`;
     return `<svg viewBox="0 0 96 72" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="96" height="72" fill="${sky}"/>${back}
       <path d="M50 72L68 30l20 42z" fill="#9a9ca6"/><path d="M68 30l20 42H72z" fill="#7b7e89"/><path d="M68 30l-5.6 13 3.3-2.4 2.3 2.8 2.6-2.8 3.1 2.4z" fill="#fff"/>
@@ -9254,7 +9254,10 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     copyCatsTo(fresh, state.custom || [], state.archived || []);   // starts with your categories
     saveFor(id, fresh);
     $("newProfileInput").value = "";
-    openProfile(id);
+    saveProfiles();
+    $("newProfileForm").classList.remove("open");
+    $("newProfileInput").blur();
+    renderHome();   // stay on the Mountains page
   });
   $("homeBtn").addEventListener("click", showRooms);
   $("pickHomeBtn").addEventListener("click", () => state.items.length ? showRooms() : showHome());
