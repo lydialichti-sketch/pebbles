@@ -2682,7 +2682,7 @@ body { background: var(--s3); }
 
   <!-- 0. Profiles home -->
   <section class="screen" id="homeView" hidden>
-    <p class="eyebrow app-ver" id="appVer">Pebbles <span class="ver">v2.8</span></p>
+    <p class="eyebrow app-ver" id="appVer">Pebbles <span class="ver">v2.9</span></p>
     <header class="home-head">
       <div>
         <h1>Mountains</h1>
@@ -6580,7 +6580,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   function defaultInk(k) { return ["yellow", "green", "teal"].includes(k) ? "dark" : "light"; }
   function applyHue(k, ink) {
     const t = mtnHues().find(h => h[0] === k) || mtnHues()[2];
-    ink = ink || defaultInk(t[0]);
+    ink = defaultInk(t[0]);   // the writing colour always follows the mountain colour
     document.documentElement.style.setProperty("--th", t[2]);
     document.documentElement.dataset.hue = t[0];
     document.documentElement.dataset.ink = ink;
@@ -6590,7 +6590,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
     let k = "purple", ink = "";
     try { k = currentProfile().hue || "purple"; ink = currentProfile().ink || ""; } catch (e) {}
     if (!$("homeView").hidden) { k = "purple"; ink = ""; }   // the Mountains screen always stays purple
-    ink = ink || defaultInk(k);
+    ink = defaultInk(k);
     const d = document.documentElement.dataset;
     if (d.hue !== k || d.ink !== ink || !document.documentElement.style.getPropertyValue("--th")) applyHue(k, ink);
   }
@@ -9102,7 +9102,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
         rep.onclick = () => { if (p.repeat) delete p.repeat; else p.repeat = true; saveProfiles(); drawRep(); card.classList.toggle("repeats", !!p.repeat); if (p.repeat && p.id === profiles.current) checkRepeat(); inp.focus(); };
         const look = document.createElement("div");
         look.className = "mtn-look";
-        look.append(hues, inkRow, rep);
+        look.append(hues, rep);
         f.append(look);
         f.onsubmit = (e) => { e.preventDefault(); const n = clean(inp.value); if (n) { p.name = n; saveProfiles(); } renaming = null; renderHome(); };
         inp.onkeydown = (e) => { if (e.key === "Escape") { renaming = null; renderHome(); } };
