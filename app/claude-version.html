@@ -2682,7 +2682,7 @@ body { background: var(--s3); }
 
   <!-- 0. Profiles home -->
   <section class="screen" id="homeView" hidden>
-    <p class="eyebrow app-ver" id="appVer">Pebbles <span class="ver">v3.0</span></p>
+    <p class="eyebrow app-ver" id="appVer">Pebbles <span class="ver">v3.1</span></p>
     <header class="home-head">
       <div>
         <h1>Mountains</h1>
@@ -3734,8 +3734,8 @@ body:not(:has(#actionView:not([hidden]))) .ne-deco,body:not(:has(#actionView:not
 .tool-start .tm-go .primary-btn{width:100%!important;min-height:58px;border-radius:999px!important;font:800 1.2rem var(--font-body)!important;display:inline-flex!important;align-items:center;justify-content:center;gap:10px}
 .tool-start .tm-go .primary-btn::after{content:"";width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
 .tool-start #csStartExit{display:none!important}
-body:has(.tool-start:not([hidden])) .tabbar{display:none!important}
-body:has(.tool-start:not([hidden])) main{padding-bottom:var(--s5)!important}
+body:has(.screen:not([hidden]) .tool-start:not([hidden])) .tabbar{display:none!important}
+body:has(.screen:not([hidden]) .tool-start:not([hidden])) main{padding-bottom:var(--s5)!important}
 .tool-start .list-picks{margin-top:var(--s3)}
 [data-dim="on"] .tool-start .ts-opt,[data-dim="on"] .tool-start .ts-choose{background:#2b2f37!important}
 [data-dim="on"] .tool-start .ts-opt[aria-pressed="true"],[data-dim="on"] .tool-start .ts-choose[aria-pressed="true"]{background:#363b47!important;border-color:hsl(var(--th) 70% 75%)!important}
