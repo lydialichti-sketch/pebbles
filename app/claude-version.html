@@ -2682,7 +2682,7 @@ body { background: var(--s3); }
 
   <!-- 0. Profiles home -->
   <section class="screen" id="homeView" hidden>
-    <p class="eyebrow app-ver" id="appVer">Pebbles <span class="ver">v3.6</span></p>
+    <p class="eyebrow app-ver" id="appVer">Pebbles <span class="ver">v3.7</span></p>
     <header class="home-head">
       <div>
         <h1>Mountains</h1>
@@ -2718,10 +2718,10 @@ body { background: var(--s3); }
     </div>
     <h2 class="pick-q">What's on your mind?</h2>
     <p class="pick-sub">Choose the areas you want to tackle.</p>
-    <span class="eyebrow" id="editHint" hidden>Tap &#x2715; to archive a category</span>
+    <span class="eyebrow" id="editHint" hidden>Tap &#x270E; to rename &middot; &#x2715; to archive</span>
     <div class="chips" id="chips" role="group" aria-label="Categories"></div>
     <div class="archived" id="archivedBox" hidden>
-      <p class="eyebrow">Archived · tap to bring back</p>
+      <p class="eyebrow">Archived · tap to bring back · ✕ to delete</p>
       <div class="chips" id="archivedChips"></div>
     </div>
     <form class="inline-form" id="customForm" autocomplete="off">
@@ -4190,6 +4190,32 @@ body.es-open .tabbar{visibility:hidden}
 [data-dim="on"] #actionView .timeup-q{color:#eef0f6}
 [data-dim="on"] #actionView .timeup-text{color:#c3c7d8!important}
 [data-dim="on"] #actionView .timeup-btn:not(.yes){background:rgba(255,255,255,.1)!important;color:#dfe3ff!important}
+/* ---- Manage categories: pencil to rename, × to archive ---- */
+#pickView #chips .chip.cat-edit-row{flex-direction:row!important;justify-content:flex-start!important;gap:8px;cursor:default}
+#pickView #chips .cat-edit-row .cat-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pickView #chips .cat-edit-row .cat-pen,#pickView #chips .cat-edit-row .chip-x{display:inline-grid!important;place-items:center;width:44px;height:44px;margin:0!important;border:0;border-radius:50%;background:transparent;cursor:pointer;flex:none;color:hsl(var(--th) 45% 40%)!important}
+#pickView #chips .cat-edit-row .chip-x{color:hsl(var(--th) 12% 45%)!important}
+#pickView #chips .cat-edit-row .cat-pen:hover,#pickView #chips .cat-edit-row .chip-x:hover{background:hsl(var(--th) 80% 95%)}
+#pickView #chips .cat-edit-row .cat-pen svg,#pickView #chips .cat-edit-row .chip-x svg{width:24px!important;height:24px!important;padding:0!important;border:0!important;border-radius:0!important;color:currentColor!important;stroke-width:2.2!important;background:none!important}
+#pickView #chips .cat-edit-row .chip-x svg{stroke-width:2.6!important}
+#pickView #chips .cat-rename{display:flex;align-items:center;gap:8px;width:100%}
+#pickView #chips .cat-rename input{flex:1;min-width:0;height:46px;border:2px solid hsl(var(--th) 45% 60%);border-radius:14px;padding:0 14px;font:800 1.1rem var(--font-body);color:var(--ink);background:#fff;outline:none}
+#pickView #chips .cat-rename .cat-ok{height:46px;padding:0 18px;border:0;border-radius:999px;background:hsl(var(--th) 56% 40%);color:#fff;font:800 1rem var(--font-body);cursor:pointer}
+[data-dim="on"] #pickView #chips .cat-rename input{background:#1f2229;color:#eef0f6}
+[data-dim="on"] #pickView #chips .cat-edit-row .cat-pen{color:#b9c2fb!important}
+[data-dim="on"] #pickView #chips .cat-edit-row .chip-x{color:#b6bbd0!important}
+/* ---- Archived categories: tap to bring back, × to delete for good ---- */
+.arch-item{display:inline-flex;align-items:center;gap:2px}
+.arch-item .arch-del{display:inline-grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:hsl(var(--th) 12% 50%);cursor:pointer;flex:none}
+.arch-item .arch-del:hover{background:hsl(0 80% 96%);color:hsl(0 60% 45%)}
+.arch-item .arch-del svg{width:18px;height:18px;display:block}
+[data-dim="on"] .arch-item .arch-del{color:#b6bbd0}
+/* ---- No grey box when holding a task to drag it ---- */
+*{-webkit-tap-highlight-color:transparent}
+.block-row,.block-row *,.task-block,.list-bubble,.chip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.block-row input,.block-row textarea,.list-bubble input,.list-bubble textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.block-row.dragging .task-block{background:#fff!important;border-radius:16px!important;box-shadow:0 16px 30px -12px hsl(var(--th) 50% 25% / .45),0 0 0 2px hsl(var(--th) 60% 85%)!important;transform:scale(1.02)}
+[data-dim="on"] .block-row.dragging .task-block{background:#333845!important;box-shadow:0 16px 30px -12px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.12)!important}
 /* ---- Dark mode keeps working on top of all this ---- */
 :root[data-dim="on"]{--page:#5b6067;--surface:#cdd1d6;--hairline:#a3a9b1;--muted:#4c525a;--ink:#1f2328}
 [data-dim="on"] .gesture-hint{background:#cdd1d6}
@@ -4564,7 +4590,10 @@ body.es-open .tabbar{visibility:hidden}
     if (any) scheduleCloud();
   }
   const currentProfile = () => profiles.list.find(p => p.id === profiles.current) || profiles.list[0];
-  const allCategories = () => [...DEFAULTS, ...state.custom];
+  // A built-in category that was deleted for good is remembered in the archived list with this mark,
+  // so it stays gone in every mountain (categories are shared through custom + archived).
+  const DELETED_MARK = "-deleted-:";
+  const allCategories = () => [...DEFAULTS, ...state.custom].filter(c => !(state.archived || []).includes(DELETED_MARK + c));
   const findCategory = (name) => allCategories().find(c => c.toLowerCase() === name.toLowerCase());
   const itemsIn = (cat) => state.items.filter(i => i.category === cat);
 
@@ -4574,6 +4603,9 @@ body.es-open .tabbar{visibility:hidden}
   function addCustomCategory(raw) {
     const name = clean(raw);
     if (!name) return null;
+    // a deleted built-in typed again comes back as itself
+    const gone = (state.archived || []).find(c => c.toLowerCase() === (DELETED_MARK + name).toLowerCase());
+    if (gone) state.archived = state.archived.filter(c => c !== gone);
     let cat = findCategory(name);
     if (!cat) { cat = name; state.custom.push(cat); }
     if (isArchived(cat)) state.archived = state.archived.filter(c => c !== cat);   // typing an archived one brings it back
@@ -4640,6 +4672,37 @@ body.es-open .tabbar{visibility:hidden}
   let editingCats = false;
 
   const alphaCats = (list) => [...list].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+  function renameCategory(oldC, nextName) {
+    const nn = (nextName || "").trim().replace(/\s+/g, " ");
+    if (!nn || nn === oldC) return;
+    state.archived = (state.archived || []).filter(c => c.toLowerCase() !== (DELETED_MARK + nn).toLowerCase());
+    const existing = allCategories().find(c => c.toLowerCase() === nn.toLowerCase());
+    const target = existing || nn;
+    if (target === oldC) return;
+    const fix = (st) => {
+      const m = (c) => (c === oldC ? target : c);
+      (st.items || []).forEach(i => { if (i.category === oldC) i.category = target; });
+      (st.smaller || []).forEach(i => { if (i.category === oldC) i.category = target; });
+      ["selected", "catFilter", "actionCats"].forEach(k => { if (Array.isArray(st[k])) st[k] = [...new Set(st[k].map(m))]; });
+    };
+    state.custom = state.custom || [];
+    state.archived = state.archived || [];
+    if (DEFAULTS.includes(oldC)) state.archived = [...new Set([...state.archived, oldC])];
+    else state.custom = state.custom.filter(c => c !== oldC);
+    if (existing) state.archived = state.archived.filter(c => c !== existing);
+    else state.custom.push(target);
+    fix(state);
+    try {
+      profiles.list.forEach(p => {
+        if (p.id === profiles.current) return;
+        const st = readProfile(p.id);
+        if (!st) return;
+        fix(st);
+        saveFor(p.id, st);
+      });
+    } catch (e) {}
+    save();
+  }
   function renderPicker() {
     const chips = $("chips");
     chips.innerHTML = "";
@@ -4652,21 +4715,42 @@ body.es-open .tabbar{visibility:hidden}
       b.type = "button";
       b.className = "chip";
       if (editingCats) {
-        // Edit mode: tapping archives the category
-        b.classList.add("archivable");
-        b.setAttribute("aria-label", `Archive ${cat}`);
-        b.append(document.createTextNode(cat));
-        const x = document.createElement("span");
-        x.className = "chip-x";
+        // Edit mode: a pencil to rename the category, an × to archive it
+        const row = document.createElement("div");
+        row.className = "chip archivable cat-edit-row";
+        const name = document.createElement("span"); name.className = "cat-name"; name.textContent = cat;
+        const pen = document.createElement("button");
+        pen.type = "button"; pen.className = "cat-pen"; pen.setAttribute("aria-label", `Rename ${cat}`);
+        pen.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>';
+        const x = document.createElement("button");
+        x.type = "button"; x.className = "chip-x"; x.setAttribute("aria-label", `Archive ${cat}`);
         x.innerHTML = xSvg;
-        b.append(x);
-        b.onclick = () => {
+        x.onclick = () => {
           state.archived = [...(state.archived || []), cat];
           state.selected = state.selected.filter(c => c !== cat);
           save();
           renderPicker();
         };
-        chips.append(b);
+        pen.onclick = () => {
+          const f = document.createElement("form"); f.className = "cat-rename";
+          const inp = document.createElement("input");
+          inp.type = "text"; inp.value = cat; inp.maxLength = 40; inp.setAttribute("aria-label", `New name for ${cat}`);
+          const ok = document.createElement("button"); ok.type = "submit"; ok.className = "cat-ok"; ok.textContent = "Save";
+          f.append(inp, ok);
+          row.replaceChildren(f);
+          inp.focus(); inp.select();
+          let done = false;
+          const finish = (keep) => {
+            if (done) return; done = true;
+            if (keep) renameCategory(cat, inp.value);
+            renderPicker();
+          };
+          f.onsubmit = (e) => { e.preventDefault(); finish(true); };
+          inp.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); finish(false); } });
+          inp.addEventListener("blur", () => setTimeout(() => finish(true), 120));
+        };
+        row.append(name, pen, x);
+        chips.append(row);
         return;
       }
       b.setAttribute("aria-pressed", state.selected.includes(cat));
@@ -4694,7 +4778,32 @@ body.es-open .tabbar{visibility:hidden}
       b.setAttribute("aria-label", `Bring back ${cat}`);
       b.textContent = "+ " + cat;
       b.onclick = () => { state.archived = state.archived.filter(c => c !== cat); save(); renderPicker(); };
-      ac.append(b);
+      // × deletes it for good; its tasks move to General
+      const del = document.createElement("button");
+      del.type = "button"; del.className = "arch-del"; del.setAttribute("aria-label", `Delete ${cat} for good`);
+      del.innerHTML = xSvg;
+      del.onclick = () => {
+        let n = 0;
+        profiles.list.forEach(p => { const st = p.id === profiles.current ? state : readProfile(p.id); [...(st.items || []), ...(st.smaller || [])].forEach(r => { if (r.category === cat && !r.done) n++; }); });
+        const msg = n ? `Delete "${cat}" for good?\n\nIts ${n} task${n === 1 ? "" : "s"} will move to ${GENERAL}.` : `Delete "${cat}" for good?`;
+        if (!confirm(msg)) return;
+        profiles.list.forEach(p => {
+          const st = p.id === profiles.current ? state : readProfile(p.id);
+          let moved = false;
+          [...(st.items || []), ...(st.smaller || [])].forEach(r => { if (r.category === cat) { r.category = GENERAL; moved = true; } });
+          ["selected", "catFilter", "actionCats"].forEach(k => { if (Array.isArray(st[k]) && st[k].includes(cat)) { st[k] = st[k].filter(c => c !== cat); moved = true; } });
+          if (moved && p.id !== profiles.current) saveFor(p.id, st);
+        });
+        if (n && !findCategory(GENERAL)) state.custom.push(GENERAL);
+        state.archived = (state.archived || []).filter(c => c !== cat);
+        if (state.custom.includes(cat)) state.custom = state.custom.filter(c => c !== cat);
+        else state.archived.push(DELETED_MARK + cat);
+        save();
+        renderPicker();
+      };
+      const wrap = document.createElement("span"); wrap.className = "arch-item";
+      wrap.append(b, del);
+      ac.append(wrap);
     });
     if (!editingCats && arch.length) $("editCatsBtn").textContent = `Manage categories (${arch.length} archived)`;
     updatePickedCount();
